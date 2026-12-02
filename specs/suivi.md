@@ -91,5 +91,12 @@ Détail des chantiers ; `CLAUDE.md` n'en garde qu'une ligne dans « En cours ».
 - Bouton ⚲ au bout du champ de recherche → `#panneau-filtres` : dossier (liste), tags (puces × + liste « + tag », tous requis), « expression exacte », « titre et contenu / titre seul », « modifiée toujours / ce mois (30 j) / cette semaine (7 j) », « effacer les filtres » et nombre de notes trouvées. Bouton allumé quand un filtre est actif ; filtres rappelés au-dessus de la liste. Les tags de la colonne de gauche remplissent le même `tags[]` (un seul tag par clic).
 - ⏳ Testé avec le faux backend, **essai réel à faire**.
 
+## Ordre, épinglage, arborescence, a-trier (02/12)
+- Demandes groupées : arborescence repliable (ordinateur), notes par ordre alphabétique, `_` devant un titre pour l'épingler en tête, tag `a-trier` sur les notes du journal, graphe des relations.
+- Faits sans maquette (comportements, ou petit chevron dans le style de l'arbre) : `comparerTitres` (`_` d'abord, puis `localeCompare('fr', { sensitivity: 'base', numeric: true })`), `slug` garde le `_` initial (`_accueil.md`) ; `lignesArbre(arbre, replies)` + boutons ▾/▸ (`aria-expanded`), dossiers repliés dans `localStorage` ; `noteDuJour` crée avec `tags: ['a-trier']`. La date reste affichée dans la liste.
+- Graphe : maquette G-A (page à part, toutes les notes), G-B (voisines sous chaque note), G-C (page à part centrée sur la note) ; **en attente du choix**.
+- Analyse fonctionnelle pour une autre session de Claude (conversion d'un ancien système) : [`analyse-fonctionnelle.md`](analyse-fonctionnelle.md).
+- ⏳ Testé avec le faux backend, **essai réel à faire**.
+
 ## Prochains chantiers possibles
 Voir [`IDEES.md`](../IDEES.md) : accès MCP (reporté au passage sur un VPS), table `note_links`.

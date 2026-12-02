@@ -1,29 +1,7 @@
 {
   "v": 3,
   "attachments": {},
-  "boards": {
-    "G-A-global.dc.html": {
-      "h": 844,
-      "title": "Graphe A · page à part, toutes les notes",
-      "w": 390,
-      "x": 0,
-      "y": 0
-    },
-    "G-B-local.dc.html": {
-      "h": 844,
-      "title": "Graphe B · voisines sous chaque note",
-      "w": 390,
-      "x": 470,
-      "y": 0
-    },
-    "G-C-mixte.dc.html": {
-      "h": 844,
-      "title": "Graphe C · page à part, centrée sur la note",
-      "w": 390,
-      "x": 940,
-      "y": 0
-    }
-  },
+  "boards": {},
   "createdOnFiles": {
     "at": "2026-11-05T14:00:00Z",
     "v": 1
@@ -33,23 +11,19 @@
     "view": "canvas"
   },
   "noteOrder": [
-    "tG"
+    "tV"
   ],
   "notes": {
-    "tG": {
+    "tV": {
       "kind": "title1",
-      "maxW": 1330,
-      "text": "En cours · graphe des notes",
+      "maxW": 860,
+      "text": "Aucun choix en cours (anciennes planches dans maquettes/interface/archive/)",
       "w": 240,
       "x": 0,
-      "y": -300
+      "y": 0
     }
   },
-  "order": [
-    "G-A-global.dc.html",
-    "G-B-local.dc.html",
-    "G-C-mixte.dc.html"
-  ],
+  "order": [],
   "pages": [],
   "title": "Cairn — maquette"
 }

@@ -2,6 +2,8 @@
 
 Document destiné à une autre session de Claude Code : comprendre ce que Cairn sait faire, et surtout **le format exact qu'il importe**, pour convertir un ancien système de notes (Zettelkasten, « second brain », Obsidian, Logseq, Notion, dossiers de `.md`…) en un zip que Cairn importera sans perte ni surprise.
 
+Voir aussi [`outils/migration-obsidian.CLAUDE.md`](../outils/migration-obsidian.CLAUDE.md) : consignes prêtes à copier dans un dossier de travail pour une migration Obsidian (essai sur 10 notes, rapport, doublons non renommés sans accord).
+
 Rédigé le 02/12/2026 d'après le code (`js/export.js`, `js/arbre.js`, `js/markdown.js`, `js/taches.js`, `js/ui.js`). En cas de doute, le code fait foi.
 
 ---

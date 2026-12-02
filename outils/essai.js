@@ -992,6 +992,65 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
     }
 
+    console.log('Graphe des notes');
+    {
+      const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true });
+      await page.goto(base + '/');
+      await page.evaluate(() => {
+        const moi = '00000000-0000-0000-0000-000000000001';
+        const n = (i, title, folder, content) => ({ id: '0000004' + i + '-0000-4000-8000-00000000004' + i, user_id: moi, title, folder, tags: [], content,
+          created_at: '2026-11-01T10:00:00.000Z', updated_at: '2026-11-0' + i + 'T10:00:00.000Z' });
+        localStorage.setItem('faux-supabase-notes', JSON.stringify([
+          n(1, '_Accueil', '', 'Voir [[Cairn]], [[recettes|mes recettes]] et [[Cairn]] encore.'),
+          n(2, 'Cairn', 'travail', 'Lié à [[API]] et [[Inexistante]].\n```\n[[Recettes]] dans du code\n```'),
+          n(3, 'API', 'travail/dev', 'Retour vers [[cairn]].'),
+          n(4, 'Recettes', 'perso', 'rien'),
+          n(5, 'Orpheline', 'perso', 'seule'),
+        ]));
+      });
+      await page.fill('#connexion-email', 'essai@cairn.local');
+      await page.fill('#connexion-mdp', 'secret');
+      await page.click('#connexion-bouton');
+      await page.waitForFunction(() => document.querySelectorAll('#liste-notes .ln-nom').length === 5);
+      await page.click('#bouton-menu');
+      await page.click('#menu-principal [data-menu="graphe"]');
+      await page.waitForFunction(() => location.hash === '#/graphe' && document.querySelectorAll('#graphe-zone .graphe-noeud').length === 5);
+      const g = await page.evaluate(() => ({ compte: document.getElementById('graphe-compte').textContent, aretes: document.querySelectorAll('#graphe-zone line').length,
+        legende: document.getElementById('graphe-legende').textContent, filtres: [...document.querySelectorAll('#graphe-filtres button')].map((b) => b.textContent) }));
+      verifier(g.compte === '5 notes · 3 liens' && g.aretes === 3, 'graphe : toutes les notes, liens résolus sans doublon ni code ni lien cassé (' + g.compte + ')');
+      verifier(g.filtres.join(',') === 'tout,~/perso,~/travail,orphelines' && g.legende.includes('travail/') && g.legende.includes('~/'), 'filtres par dossier et légende des couleurs');
+      const tailles = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#graphe-zone .graphe-noeud')].map((e) => [e.getAttribute('aria-label'), +e.querySelector('circle').getAttribute('r')])));
+      verifier(tailles.Cairn > tailles.API && tailles.API > tailles.Orpheline, 'taille selon le nombre de liens');
+      const dedans = await page.evaluate(() => { const z = document.getElementById('graphe-zone').getBoundingClientRect();
+        return [...document.querySelectorAll('#graphe-zone circle')].every((c) => { const r = c.getBoundingClientRect(); return r.left >= z.left - 1 && r.right <= z.right + 1 && r.top >= z.top - 1 && r.bottom <= z.bottom + 1; }); });
+      verifier(dedans, 'graphe cadré : tous les points visibles');
+      await page.click('#graphe-zone .graphe-noeud[aria-label="Cairn"]');
+      await page.waitForSelector('#graphe-bulle:not([hidden])');
+      const choix = await page.evaluate(() => ({ titre: document.getElementById('graphe-bulle-titre').textContent, infos: document.getElementById('graphe-bulle-infos').textContent,
+        voisins: [...document.querySelectorAll('.graphe-noeud.voisin')].map((e) => e.getAttribute('aria-label')).sort().join(','), actives: document.querySelectorAll('line.active').length }));
+      verifier(choix.titre === 'Cairn' && choix.infos === 'travail/ · 2 liens' && choix.voisins === 'API,_Accueil' && choix.actives === 2, 'toucher un point : ses liens et voisines en avant (' + JSON.stringify(choix) + ')');
+      if (process.argv.includes('--captures')) await page.screenshot({ path: path.join(process.argv[process.argv.indexOf('--captures') + 1] || '.', 'graphe-desktop.png') });
+      await page.click('#graphe-filtres button:has-text("orphelines")');
+      await page.waitForFunction(() => document.querySelectorAll('#graphe-zone .graphe-noeud').length === 1);
+      verifier((await page.getAttribute('#graphe-zone .graphe-noeud', 'aria-label')) === 'Orpheline', 'filtre « orphelines »');
+      await page.click('#graphe-filtres button:has-text("~/travail")');
+      await page.waitForFunction(() => document.querySelectorAll('#graphe-zone .graphe-noeud').length === 2);
+      verifier((await page.textContent('#graphe-compte')) === '2 notes · 1 lien', 'filtre par dossier (sous-dossiers compris)');
+      await page.click('#graphe-filtres button:has-text("tout")');
+      await page.waitForFunction(() => document.querySelectorAll('#graphe-zone .graphe-noeud').length === 5);
+      await page.click('#graphe-zone .graphe-noeud[aria-label="API"]');
+      await page.click('#graphe-ouvrir');
+      await page.waitForFunction(() => document.getElementById('note-titre').value === 'API' && document.getElementById('vue-graphe').hidden);
+      verifier(true, '« ouvrir → » ouvre la note');
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => { location.hash = '#/graphe'; });
+      await page.waitForFunction(() => document.querySelectorAll('#graphe-zone .graphe-noeud').length === 5);
+      const zoneMobile = await page.evaluate(() => { const r = document.getElementById('graphe-zone').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
+      verifier(zoneMobile[0] >= 380 && zoneMobile[1] >= 320, 'téléphone : le graphe prend l\'écran (' + zoneMobile + ')');
+      if (process.argv.includes('--captures')) await page.screenshot({ path: path.join(process.argv[process.argv.indexOf('--captures') + 1] || '.', 'graphe-mobile.png') });
+      verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
+    }
+
     console.log('Imprimer une note');
     {
       const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true });

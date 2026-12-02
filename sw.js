@@ -29,6 +29,7 @@ const COQUILLE = [
   'js/markdown.js',
   'js/defilement.js',
   'js/historique.js',
+  'js/graphe.js',
   'js/meta.js',
   'js/navigation.js',
   'js/notes.js',

@@ -85,6 +85,7 @@ Conséquence : **deux fichiers du zip avec le même titre** (casse ignorée) →
 | **Notes épinglées** | Un titre qui commence par `_` (ex. `_Accueil`, `_Index Psychologie`) passe **en tête de la liste**. Utile pour les notes structurantes (MOC, index, sommaires). |
 | **Ordre** | La liste des notes est triée **par ordre alphabétique** du titre (`_…` d'abord). |
 | **Tâches** | `- [ ] …` n'importe où ; regroupées dans « tâches ouvertes ». |
+| **Graphe** | Menu `⋯` › « ⊛ graphe » : les notes et leurs liens `[[…]]` résolus. Une note sans aucun lien apparaît comme « orpheline » : bien convertir les liens rend le graphe utile. |
 | **Recherche** | Titre + contenu, sans accents ni casse, tous les mots ; filtres dossier, tags, expression exacte, titre seul, période. |
 
 ## 6. Guide de conversion (ancien système → Cairn)

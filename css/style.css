@@ -832,10 +832,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .graphe-aretes line { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .graphe-aretes line.active { stroke: var(--accent); stroke-width: 1.8; }
 .graphe-noeud { cursor: pointer; }
-.graphe-noeud circle { stroke: var(--bg); stroke-width: 1.5; }
-.graphe-noeud text { fill: var(--text); font-family: var(--police); font-size: 10px; display: none; pointer-events: none; }
+.graphe-noeud circle { stroke: var(--bg); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.graphe-noeud text { fill: var(--text); font-family: var(--police); font-size: calc(11px / var(--zoom, 1)); display: none; pointer-events: none;
+  paint-order: stroke; stroke: var(--bg); stroke-width: calc(3px / var(--zoom, 1)); stroke-linejoin: round; }
 .graphe-noeud:focus { outline: none; }
-.peu .graphe-noeud text, .graphe-noeud.important text, .zoom-proche .graphe-noeud text, .graphe-noeud.choisi text, .graphe-noeud.voisin text { display: block; }
+.graphe-noeud.etiquette text, .graphe-noeud.choisi text, .graphe-noeud.voisin-nomme text { display: block; }
 .avec-choix .graphe-noeud:not(.choisi):not(.voisin) { opacity: 0.3; }
 .avec-choix .graphe-aretes line:not(.active) { opacity: 0.35; }
 .graphe-noeud.choisi circle { stroke: var(--accent); stroke-width: 3; }

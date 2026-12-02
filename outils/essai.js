@@ -1030,6 +1030,17 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
         voisins: [...document.querySelectorAll('.graphe-noeud.voisin')].map((e) => e.getAttribute('aria-label')).sort().join(','), actives: document.querySelectorAll('line.active').length }));
       verifier(choix.titre === 'Cairn' && choix.infos === 'travail/ · 2 liens' && choix.voisins === 'API,_Accueil' && choix.actives === 2, 'toucher un point : ses liens et voisines en avant (' + JSON.stringify(choix) + ')');
       if (process.argv.includes('--captures')) await page.screenshot({ path: path.join(process.argv[process.argv.indexOf('--captures') + 1] || '.', 'graphe-desktop.png') });
+      // Zoom : les points grossissent, le texte garde sa taille à l'écran.
+      const mesure = () => page.evaluate(() => { const g = document.querySelector('#graphe-zone .graphe-noeud[aria-label="Cairn"]');
+        return { texte: g.querySelector('text').getBoundingClientRect().height, point: g.querySelector('circle').getBoundingClientRect().height }; });
+      const avantZoom = await mesure();
+      const zg = await page.locator('#graphe-zone').boundingBox();
+      await page.mouse.move(zg.x + zg.width / 2, zg.y + zg.height / 2);
+      for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -100);
+      await page.waitForTimeout(200);
+      const apresZoom = await mesure();
+      verifier(apresZoom.point > avantZoom.point * 1.8 && Math.abs(apresZoom.texte - avantZoom.texte) < 2,
+        'zoom : points agrandis, texte de taille constante (' + JSON.stringify([avantZoom, apresZoom]) + ')');
       await page.click('#graphe-filtres button:has-text("orphelines")');
       await page.waitForFunction(() => document.querySelectorAll('#graphe-zone .graphe-noeud').length === 1);
       verifier((await page.getAttribute('#graphe-zone .graphe-noeud', 'aria-label')) === 'Orpheline', 'filtre « orphelines »');

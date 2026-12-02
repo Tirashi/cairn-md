@@ -119,8 +119,7 @@ export function couleursDossiers(noeuds) {
 export function dessinerGraphe(zone, graphe, couleurs, { surOuvrir, surChoix }) {
   zone.replaceChildren();
   const pos = disposer(graphe);
-  // Peu de notes : tous les titres affichés ; sinon seulement les plus reliées (ou en zoomant).
-  const svg = svgEl('svg', { class: 'graphe-svg' + (graphe.noeuds.length <= 60 ? ' peu' : ''), role: 'img', 'aria-label': 'Graphe des notes' });
+  const svg = svgEl('svg', { class: 'graphe-svg', role: 'img', 'aria-label': 'Graphe des notes' });
   const scene = svgEl('g');
   const gAretes = svgEl('g', { class: 'graphe-aretes' });
   const gNoeuds = svgEl('g', { class: 'graphe-noeuds' });
@@ -138,11 +137,12 @@ export function dessinerGraphe(zone, graphe, couleurs, { surOuvrir, surChoix }) 
 
   const groupes = graphe.noeuds.map((nd, i) => {
     const r = 4 + Math.sqrt(nd.degre) * 2.2;
-    const g = svgEl('g', { class: 'graphe-noeud' + (nd.degre >= 3 ? ' important' : ''), transform: `translate(${pos[i].x} ${pos[i].y})`, tabindex: '0', role: 'button', 'aria-label': nd.titre });
+    const g = svgEl('g', { class: 'graphe-noeud', transform: `translate(${pos[i].x} ${pos[i].y})`, tabindex: '0', role: 'button', 'aria-label': nd.titre });
     g.dataset.i = i;
     g.dataset.id = nd.id;
     const c = svgEl('circle', { r, fill: couleurs.get(nd.racine) || 'var(--muted)' });
-    const t = svgEl('text', { y: r + 11, 'text-anchor': 'middle' });
+    // Sous le point : y en unités du graphe (suit le zoom), décalage en em (taille d'écran fixe).
+    const t = svgEl('text', { y: r, dy: '1.1em', 'text-anchor': 'middle' });
     t.textContent = nd.titre.length > 28 ? nd.titre.slice(0, 27) + '…' : nd.titre;
     g.append(c, t);
     gNoeuds.append(g);
@@ -153,7 +153,12 @@ export function dessinerGraphe(zone, graphe, couleurs, { surOuvrir, surChoix }) 
   let vue = { x: 0, y: 0, s: 1 };
   const appliquer = () => {
     scene.setAttribute('transform', `translate(${vue.x} ${vue.y}) scale(${vue.s})`);
-    svg.classList.toggle('zoom-proche', vue.s >= 1.4);
+    // Le texte garde la même taille à l'écran quel que soit le zoom.
+    svg.style.setProperty('--zoom', vue.s);
+    // Titres : plus on zoome, plus on en montre (seuil de liens qui baisse avec le zoom).
+    // (zoom 1 : notes d'au moins 9 liens ; zoom 2 : 3 ; zoom 4 et plus : toutes)
+    const seuil = graphe.noeuds.length <= 40 ? 0 : Math.max(0, Math.round(12 / vue.s) - 3);
+    groupes.forEach((g, i) => g.classList.toggle('etiquette', graphe.noeuds[i].degre >= seuil));
   };
   const cadrer = () => {
     const l = zone.clientWidth || 360, h = zone.clientHeight || 400;
@@ -218,6 +223,8 @@ export function dessinerGraphe(zone, graphe, couleurs, { surOuvrir, surChoix }) 
     groupes.forEach((g, k) => {
       g.classList.toggle('choisi', k === i);
       g.classList.toggle('voisin', i !== null && voisins[i].has(k));
+      // Titres des voisines seulement s'il y en a peu (sinon ils se chevauchent) ; le zoom montre les autres.
+      g.classList.toggle('voisin-nomme', i !== null && voisins[i].size <= 12 && voisins[i].has(k));
     });
     lignes.forEach((l) => l.classList.toggle('active', i !== null && (Number(l.dataset.a) === i || Number(l.dataset.b) === i)));
     surChoix(i === null ? null : { ...graphe.noeuds[i], voisins: voisins[i].size });

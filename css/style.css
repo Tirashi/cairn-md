@@ -461,7 +461,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .ligne-nav:hover { background: var(--surface); }
 .ligne-nav[aria-current="true"] { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
 .ligne-nav[aria-current="true"] .nav-nom { color: var(--accent); font-weight: 700; }
-.nav-prefixe { color: var(--faible); }
+.nav-prefixe { flex: 0 0 auto; color: var(--faible); white-space: pre; }
+.ligne-arbre { display: flex; align-items: center; }
+.bouton-replier, .pli-vide { flex: 0 0 auto; width: 20px; min-height: 30px; padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
+.bouton-replier:hover { color: var(--accent); }
 .nav-nom { overflow: hidden; text-overflow: ellipsis; }
 .nav-compte { margin-left: 8px; color: var(--muted); font-size: 12px; }
 .bouton-mv {

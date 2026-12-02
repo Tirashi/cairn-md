@@ -2,23 +2,23 @@
   "v": 3,
   "attachments": {},
   "boards": {
-    "R-A-syntaxe.dc.html": {
+    "G-A-global.dc.html": {
       "h": 844,
-      "title": "Recherche A · syntaxe + puces + aide",
+      "title": "Graphe A · page à part, toutes les notes",
       "w": 390,
       "x": 0,
       "y": 0
     },
-    "R-B-panneau.dc.html": {
+    "G-B-local.dc.html": {
       "h": 844,
-      "title": "Recherche B · panneau de filtres ⚲",
+      "title": "Graphe B · voisines sous chaque note",
       "w": 390,
       "x": 470,
       "y": 0
     },
-    "R-C-suggestions.dc.html": {
+    "G-C-mixte.dc.html": {
       "h": 844,
-      "title": "Recherche C · syntaxe proposée à la frappe",
+      "title": "Graphe C · page à part, centrée sur la note",
       "w": 390,
       "x": 940,
       "y": 0
@@ -33,22 +33,22 @@
     "view": "canvas"
   },
   "noteOrder": [
-    "tR"
+    "tG"
   ],
   "notes": {
-    "tR": {
+    "tG": {
       "kind": "title1",
       "maxW": 1330,
-      "text": "En cours · recherche avancée",
+      "text": "En cours · graphe des notes",
       "w": 240,
       "x": 0,
       "y": -300
     }
   },
   "order": [
-    "R-A-syntaxe.dc.html",
-    "R-B-panneau.dc.html",
-    "R-C-suggestions.dc.html"
+    "G-A-global.dc.html",
+    "G-B-local.dc.html",
+    "G-C-mixte.dc.html"
   ],
   "pages": [],
   "title": "Cairn — maquette"

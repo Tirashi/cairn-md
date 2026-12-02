@@ -60,13 +60,15 @@ export function construireArbre(notes) {
 }
 
 /** Lignes à afficher, avec les préfixes ├─ └─ │. */
-export function lignesArbre(arbre) {
+export function lignesArbre(arbre, replies = new Set()) {
   const lignes = [];
   const parcourir = (noeud, prefixe) => {
     noeud.enfants.forEach((enfant, i) => {
       const dernier = i === noeud.enfants.length - 1;
-      lignes.push({ prefixe: prefixe + (dernier ? '└─ ' : '├─ '), nom: enfant.nom, chemin: enfant.chemin, total: enfant.total });
-      parcourir(enfant, prefixe + (dernier ? '   ' : '│  '));
+      const replie = replies.has(enfant.chemin);
+      lignes.push({ prefixe: prefixe + (dernier ? '└─ ' : '├─ '), nom: enfant.nom, chemin: enfant.chemin, total: enfant.total,
+        aEnfants: enfant.enfants.length > 0, replie });
+      if (!replie) parcourir(enfant, prefixe + (dernier ? '   ' : '│  '));
     });
   };
   parcourir(arbre, '');
@@ -97,6 +99,13 @@ export function filtrer(notes, { dossier = '', tags = [], recherche = '', exact 
     const texte = titreSeul ? plier(n.title) : plier(n.title) + '\n' + plier(n.content || '');
     return mots.every((m) => texte.includes(m));
   });
+}
+
+/** Ordre de la liste : titres commençant par « _ » d'abord, puis ordre alphabétique (accents, casse et nombres compris). */
+export function comparerTitres(a, b) {
+  const ea = a.startsWith('_'), eb = b.startsWith('_');
+  if (ea !== eb) return ea ? -1 : 1;
+  return a.replace(/^_+/, '').localeCompare(b.replace(/^_+/, ''), 'fr', { sensitivity: 'base', numeric: true }) || a.localeCompare(b);
 }
 
 /** Des filtres du panneau sont-ils actifs (en plus du dossier et de la recherche) ? */

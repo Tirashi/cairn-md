@@ -31,6 +31,15 @@ function boutonRenommer(chemin, surRenommer) {
  * notes : toutes les notes ; filtre : { dossier, tag, recherche } ;
  * surFiltre(changement) : appelé avec { dossier } ou { tag } ; surRenommer(chemin).
  */
+// Dossiers repliés dans l'arbre (préférence de l'appareil).
+const CLE_REPLIES = 'cairn-dossiers-replies';
+function lireReplies() {
+  try { return new Set(JSON.parse(localStorage.getItem(CLE_REPLIES)) || []); } catch { return new Set(); }
+}
+function ecrireReplies(replies) {
+  try { localStorage.setItem(CLE_REPLIES, JSON.stringify([...replies])); } catch { /* préférence perdue */ }
+}
+
 export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
   const arbre = construireArbre(notes);
   const tags = compterTags(notes);
@@ -42,11 +51,26 @@ export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
   liRacine.append(boutonFiltre([element('span', 'nav-nom', '~/'), element('span', 'nav-compte', String(arbre.total))],
     filtre.dossier === '', () => surFiltre({ dossier: '' })));
   ul.append(liRacine);
-  for (const l of lignesArbre(arbre)) {
+  const replies = lireReplies();
+  for (const l of lignesArbre(arbre, replies)) {
     const li = element('li', 'ligne-arbre');
     const actif = filtre.dossier === l.chemin;
+    li.append(element('span', 'nav-prefixe', l.prefixe));
+    if (l.aEnfants) {
+      const pli = element('button', 'bouton-replier', l.replie ? '▸' : '▾');
+      pli.type = 'button';
+      pli.setAttribute('aria-expanded', String(!l.replie));
+      pli.setAttribute('aria-label', (l.replie ? 'Déplier ' : 'Replier ') + l.chemin);
+      pli.addEventListener('click', () => {
+        if (replies.has(l.chemin)) replies.delete(l.chemin); else replies.add(l.chemin);
+        ecrireReplies(replies);
+        afficherNavigation({ notes, filtre, surFiltre, surRenommer });
+      });
+      li.append(pli);
+    } else {
+      li.append(element('span', 'pli-vide'));
+    }
     li.append(boutonFiltre([
-      element('span', 'nav-prefixe', l.prefixe),
       element('span', 'nav-nom', l.nom + '/'),
       element('span', 'nav-compte', String(l.total)),
     ], actif, () => surFiltre({ dossier: l.chemin })));

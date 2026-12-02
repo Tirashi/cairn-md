@@ -275,7 +275,7 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       await enregistre();
       verifier(!(await page.textContent('#note-message')), 'titre corrigé : message effacé');
       const noms = await page.locator('.ln-nom').allTextContents();
-      verifier(noms[0] === 'deuxieme.md' && noms[1] === 'cairn-plan-v1.md', 'liste triée par modification (' + noms.join(', ') + ')');
+      verifier(noms[0] === 'cairn-plan-v1.md' && noms[1] === 'deuxieme.md', 'liste par ordre alphabétique (' + noms.join(', ') + ')');
 
       // Serveur injoignable : la note est gardée sur l'appareil, puis envoyée au retour du réseau.
       await page.evaluate(() => localStorage.setItem('faux-supabase-panne', '1'));
@@ -950,6 +950,45 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       const bords = await page.evaluate(() => { const r = document.getElementById('panneau-filtres').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; });
       verifier(bords[0] >= 0 && bords[1] <= 390, 'téléphone : panneau dans l\'écran (' + bords + ')');
       if (process.argv.includes('--captures')) await page.screenshot({ path: path.join(process.argv[process.argv.indexOf('--captures') + 1] || '.', 'filtres-mobile.png') });
+      verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
+    }
+
+    console.log('Ordre, épinglage, arborescence repliable');
+    {
+      const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true });
+      await page.goto(base + '/');
+      await page.evaluate(() => {
+        const moi = '00000000-0000-0000-0000-000000000001';
+        const n = (i, title, folder, jour) => ({ id: '0000003' + i + '-0000-4000-8000-00000000003' + i, user_id: moi, title, folder, tags: [], content: 'x',
+          created_at: '2026-11-01T10:00:00.000Z', updated_at: '2026-11-' + String(jour).padStart(2, '0') + 'T10:00:00.000Z' });
+        localStorage.setItem('faux-supabase-notes', JSON.stringify([
+          n(1, 'zèbre', 'animaux/afrique', 20), n(2, 'Abeille', 'animaux', 1), n(3, '_Accueil', '', 2),
+          n(4, 'Note 10', 'divers', 3), n(5, 'note 2', 'divers', 4), n(6, 'Éléphant', 'animaux/afrique', 5),
+        ]));
+        localStorage.removeItem('cairn-dossiers-replies');
+      });
+      await page.fill('#connexion-email', 'essai@cairn.local');
+      await page.fill('#connexion-mdp', 'secret');
+      await page.click('#connexion-bouton');
+      await page.waitForFunction(() => document.querySelectorAll('#liste-notes .ln-nom').length === 6);
+      const noms = await page.locator('#liste-notes .ln-nom').allTextContents();
+      verifier(noms.join(',') === '_accueil.md,abeille.md,elephant.md,note-2.md,note-10.md,zebre.md',
+        '« _ » en tête, puis ordre alphabétique (accents, casse, nombres) (' + noms.join(',') + ')');
+      const lignes = () => page.evaluate(() => [...document.querySelectorAll('#arbre .ligne-arbre .nav-nom')].map((e) => e.textContent).join(','));
+      verifier((await lignes()) === 'animaux/,afrique/,divers/', 'arborescence dépliée par défaut');
+      await page.click('#arbre .bouton-replier[aria-label="Replier animaux"]');
+      verifier((await lignes()) === 'animaux/,divers/' && (await page.getAttribute('#arbre .bouton-replier', 'aria-expanded')) === 'false', 'replier un dossier cache ses sous-dossiers');
+      await page.reload();
+      await page.waitForFunction(() => document.querySelectorAll('#liste-notes .ln-nom').length === 6);
+      verifier((await lignes()) === 'animaux/,divers/', 'dossier replié retenu après rechargement');
+      await page.click('#arbre .bouton-replier[aria-label="Déplier animaux"]');
+      verifier((await lignes()) === 'animaux/,afrique/,divers/', 'déplier');
+      // Note du jour : tag a-trier.
+      await page.click('#bouton-jour'); await page.click('#menu-jour [data-decalage="0"]');
+      await page.waitForFunction(() => /^\d{4}-\d\d-\d\d$/.test(document.getElementById('note-titre').value));
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('faux-supabase-notes')).some((n) => /^\d{4}-\d\d-\d\d$/.test(n.title)));
+      const jour = await page.evaluate(() => JSON.parse(localStorage.getItem('faux-supabase-notes')).find((n) => /^\d{4}-\d\d-\d\d$/.test(n.title)));
+      verifier(JSON.stringify(jour.tags) === '["a-trier"]', 'note du jour créée avec le tag a-trier');
       verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
     }
 

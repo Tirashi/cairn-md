@@ -4,7 +4,7 @@ import { listerNotes, creerNote, modifierNote, supprimerNote, ouvrirCopie, ferme
 import { regler, brancherSync } from './sync-dialogue.js';
 import { brancherInstallation, proposerInstallation } from './installation.js';
 import { rendre, colorer, extrait, compterMots, definirResolveur } from './markdown.js';
-import { normaliserDossier, dossierExistant, dansDossier, listerDossiers, compterTags, filtrer, filtresAvances } from './arbre.js';
+import { normaliserDossier, dossierExistant, dansDossier, listerDossiers, compterTags, filtrer, filtresAvances, comparerTitres } from './arbre.js';
 import { cite, remplacerLien, liensEntrants } from './liens.js';
 import { afficherNavigation } from './navigation.js';
 import { brancherMeta, afficherMeta, majNomFichier } from './meta.js';
@@ -102,7 +102,8 @@ function afficherErreur(code) {
 // ---------- Liste et navigation ----------
 
 function afficherListe() {
-  const visibles = filtrer(etat.notes, etat.filtre);
+  // Ordre alphabétique ; les notes dont le titre commence par « _ » (ex. _Accueil) en tête.
+  const visibles = filtrer(etat.notes, etat.filtre).sort((a, b) => comparerTitres(a.title, b.title));
   const ul = $('liste-notes');
   ul.replaceChildren();
   for (const n of visibles) {
@@ -656,6 +657,7 @@ async function noteDuJour(jour = new Date()) {
   await ouvrirNouvelle({
     title: titre,
     folder: dossierExistant('journal', etat.notes) || 'journal',
+    tags: ['a-trier'],
     content: MODELE_JOUR,
   }, { focusTitre: false, curseur: MODELE_JOUR.indexOf('- [ ] ') + 6 });
 }

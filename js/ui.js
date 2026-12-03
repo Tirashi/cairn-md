@@ -4,13 +4,14 @@ import { listerNotes, creerNote, modifierNote, supprimerNote, ouvrirCopie, ferme
 import { regler, brancherSync } from './sync-dialogue.js';
 import { brancherInstallation, proposerInstallation } from './installation.js';
 import { rendre, colorer, extrait, compterMots, definirResolveur } from './markdown.js';
-import { normaliserDossier, dossierExistant, dansDossier, listerDossiers, compterTags, filtrer, filtresAvances } from './arbre.js';
+import { normaliserDossier, dossierExistant, dansDossier, listerDossiers, compterTags, filtrer, filtresAvances, comparerTitres } from './arbre.js';
 import { cite, remplacerLien, liensEntrants } from './liens.js';
 import { afficherNavigation } from './navigation.js';
 import { brancherMeta, afficherMeta, majNomFichier } from './meta.js';
 import { brancherPalette, ouvrirPalette } from './palette.js';
 import { enrichir, brancherCopie } from './rendu-avance.js';
 import { brancherDefilement } from './defilement.js';
+import { construireGraphe, filtrerGraphe, couleursDossiers, dessinerGraphe } from './graphe.js';
 import { continuerListe } from './listes.js';
 import { brancherAnnulation } from './annuler.js';
 import { positionsDesCases, listerTaches, basculerCase } from './taches.js';
@@ -105,7 +106,8 @@ function afficherErreur(code) {
 // ---------- Liste et navigation ----------
 
 function afficherListe() {
-  const visibles = filtrer(etat.notes, etat.filtre);
+  // Ordre alphabétique ; les notes dont le titre commence par « _ » (ex. _Accueil) en tête.
+  const visibles = filtrer(etat.notes, etat.filtre).sort((a, b) => comparerTitres(a.title, b.title));
   const ul = $('liste-notes');
   ul.replaceChildren();
   for (const n of visibles) {
@@ -174,6 +176,7 @@ function rafraichir() {
   const n = tachesOuvertes().length;
   $('menu-taches-compte').textContent = n ? String(n) : '';
   if (!$('vue-taches').hidden) afficherTaches();
+  if (!$('vue-graphe').hidden) afficherGraphe();
 }
 
 // ---------- Panneau de filtres de la recherche (direction B) ----------
@@ -231,6 +234,51 @@ function brancherPanneauFiltres() {
   document.addEventListener('click', (e) => {
     // (un élément du panneau peut avoir été redessiné entre-temps : il n'est plus dans la page)
     if (!panneau.hidden && e.target.isConnected && !e.target.closest('#panneau-filtres, #bouton-filtres')) fermer();
+  });
+}
+
+// ---------- Graphe des notes (page à part) ----------
+
+let filtreGraphe = '';
+let graphePret = null;   // signature des notes dessinées (pour ne pas tout redessiner sans raison)
+
+function afficherGraphe(force = false) {
+  const signature = filtreGraphe + '|' + etat.notes.map((n) => n.id + n.updated_at).join(',');
+  if (!force && signature === graphePret) return;
+  graphePret = signature;
+  const complet = construireGraphe(etat.notes);
+  const couleurs = couleursDossiers(complet.noeuds);
+  const g = filtrerGraphe(complet, filtreGraphe);
+  $('graphe-compte').textContent = pluriel(g.noeuds.length, 'note') + ' · ' + pluriel(g.aretes.length, 'lien');
+  // Filtres : tout, chaque dossier de premier niveau, orphelines.
+  const racines = [...couleurs.keys()].filter(Boolean);
+  const boutons = [['', 'tout'], ...racines.map((r) => [r, '~/' + r]), ['orphelines', 'orphelines']].map(([valeur, texte]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = texte;
+    b.setAttribute('aria-pressed', String(valeur === filtreGraphe));
+    b.addEventListener('click', () => { filtreGraphe = valeur; afficherGraphe(true); });
+    return b;
+  });
+  $('graphe-filtres').replaceChildren(...boutons);
+  $('graphe-legende').replaceChildren(...[...couleurs.entries()].map(([r, c]) => {
+    const s = document.createElement('span');
+    const pastille = document.createElement('i');
+    pastille.style.background = c;
+    s.append(pastille, r ? r + '/' : '~/');
+    return s;
+  }));
+  $('graphe-bulle').hidden = true;
+  $('graphe-vide').hidden = g.noeuds.length > 0;
+  dessinerGraphe($('graphe-zone'), g, couleurs, {
+    surOuvrir: (id) => { location.hash = '#/note/' + id; },
+    surChoix: (nd) => {
+      $('graphe-bulle').hidden = !nd;
+      if (!nd) return;
+      $('graphe-bulle-titre').textContent = nd.titre;
+      $('graphe-bulle-infos').textContent = (nd.dossier ? nd.dossier + '/ · ' : '~/ · ') + pluriel(nd.degre, 'lien');
+      $('graphe-ouvrir').onclick = () => { location.hash = '#/note/' + nd.id; };
+    },
   });
 }
 
@@ -660,6 +708,7 @@ async function noteDuJour(jour = new Date()) {
   await ouvrirNouvelle({
     title: titre,
     folder: dossierExistant('journal', etat.notes) || 'journal',
+    tags: ['a-trier'],
     content: MODELE_JOUR,
   }, { focusTitre: false, curseur: MODELE_JOUR.indexOf('- [ ] ') + 6 });
 }
@@ -816,6 +865,7 @@ function brancherMenu() {
     if (action === 'export') exporter();
     if (action === 'imprimer') imprimerNote();
     if (action === 'taches') location.hash = '#/taches';
+    if (action === 'graphe') location.hash = '#/graphe';
     if (action === 'historique') ouvrirLog();
     if (action === 'import') $('import-fichier').click();
     if (action === 'import-dossier') $('import-dossier').click();
@@ -837,6 +887,7 @@ async function router() {
   const m = location.hash.match(/^#\/note\/([0-9a-f-]+)$/i);
   const id = m ? m[1] : null;
   const taches = location.hash === '#/taches';
+  const graphe = location.hash === '#/graphe';
 
   if (id !== etat.courante) {
     await sauvegarder();
@@ -848,9 +899,12 @@ async function router() {
     afficherNote(noteCourante());
   }
   $('vue-taches').hidden = !taches;
+  $('vue-graphe').hidden = !graphe;
   $('menu-imprimer').hidden = !etat.courante;
-  if (taches) { $('note-vide').hidden = true; afficherTaches(); } else if (!etat.courante) $('note-vide').hidden = false;
-  $('ecran-appli').dataset.vue = etat.courante || taches ? 'note' : 'liste';
+  if (taches) { $('note-vide').hidden = true; afficherTaches(); }
+  else if (graphe) { $('note-vide').hidden = true; requestAnimationFrame(() => afficherGraphe(true)); }
+  else if (!etat.courante) $('note-vide').hidden = false;
+  $('ecran-appli').dataset.vue = etat.courante || taches || graphe ? 'note' : 'liste';
   afficherListe();
 }
 

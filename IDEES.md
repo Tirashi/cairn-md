@@ -20,6 +20,9 @@ Cycle : une **idée** tient en quelques lignes ici ; dès qu'on la travaille (ma
 
 - ✅ **Note d'un autre jour** (12/11, direction A : menu sous ◷) → [suivi](specs/suivi.md#note-dun-autre-jour-1211).
 
+- ✅ Arborescence repliable, ordre alphabétique, `_` pour épingler, tag `a-trier` sur le journal (02/12) → [suivi](specs/suivi.md#ordre-épinglage-arborescence-a-trier-0212).
+- ✅ **Graphe des notes** (02/12, direction A : page à part) → [suivi](specs/suivi.md#ordre-épinglage-arborescence-a-trier-0212).
+
 ## Mises de côté (06/11, à reprendre si le besoin se fait sentir)
 - **Nouvelle icône** (12/11) : quatre séries proposées (taille/couleurs de l'actuelle ; galets en relief, terminal, coucher de soleil ; mélanges ; carnets empilés, carnet au cairn, carnets terminal), rien n'a plu. Dessins dans `maquettes/interface/archive/` (K*). Préférences notées : A (galets en relief) et C (coucher de soleil) plutôt aimées ; les carnets « pas mal ».
 - **Plan de la note** : liste cliquable des titres `#` de la note ouverte, pour les longues notes.

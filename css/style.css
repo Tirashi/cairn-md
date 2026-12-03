@@ -461,7 +461,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .ligne-nav:hover { background: var(--surface); }
 .ligne-nav[aria-current="true"] { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
 .ligne-nav[aria-current="true"] .nav-nom { color: var(--accent); font-weight: 700; }
-.nav-prefixe { color: var(--faible); }
+.nav-prefixe { flex: 0 0 auto; color: var(--faible); white-space: pre; }
+.ligne-arbre { display: flex; align-items: center; }
+.bouton-replier, .pli-vide { flex: 0 0 auto; width: 16px; min-height: 30px; padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
+.bouton-replier:hover { color: var(--accent); }
 .nav-nom { overflow: hidden; text-overflow: ellipsis; }
 .nav-compte { margin-left: 8px; color: var(--muted); font-size: 12px; }
 .bouton-mv {
@@ -815,6 +818,35 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .tache-texte:hover { color: var(--accent); }
 .tache-note { flex: 0 1 auto; max-width: 40%; font-size: 11px; color: var(--faible); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tache input:checked + .tache-texte { color: var(--muted); text-decoration: line-through; }
+
+/* ---------- Graphe des notes ---------- */
+
+.vue-graphe { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; }
+.vue-graphe[hidden] { display: none; }
+.graphe-filtres { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; border-bottom: 1px solid var(--border); }
+.graphe-filtres button { flex: 0 0 auto; min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--rayon); background: transparent; color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+.graphe-filtres button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-fond); }
+.graphe-cadre { position: relative; flex: 1 1 auto; min-height: 320px; }
+.graphe-zone { position: absolute; inset: 0; overflow: hidden; }
+.graphe-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+.graphe-aretes line { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.graphe-aretes line.active { stroke: var(--accent); stroke-width: 1.8; }
+.graphe-noeud { cursor: pointer; }
+.graphe-noeud circle { stroke: var(--bg); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.graphe-noeud text { fill: var(--text); font-family: var(--police); font-size: calc(11px / var(--zoom, 1)); display: none; pointer-events: none;
+  paint-order: stroke; stroke: var(--bg); stroke-width: calc(3px / var(--zoom, 1)); stroke-linejoin: round; }
+.graphe-noeud:focus { outline: none; }
+.graphe-noeud.etiquette text, .graphe-noeud.choisi text, .graphe-noeud.voisin-nomme text { display: block; }
+.avec-choix .graphe-noeud:not(.choisi):not(.voisin) { opacity: 0.3; }
+.avec-choix .graphe-aretes line:not(.active) { opacity: 0.35; }
+.graphe-noeud.choisi circle { stroke: var(--accent); stroke-width: 3; }
+.graphe-noeud:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+.graphe-bulle { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 2px; max-width: calc(100% - 24px); padding: 8px 12px; border: 1px solid var(--accent); border-radius: var(--rayon); background: var(--surface); font-size: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+.graphe-bulle[hidden] { display: none; }
+.graphe-bulle button { align-self: flex-start; min-height: 32px; padding: 0; }
+.graphe-legende { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+.graphe-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.graphe-legende i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
 /* ---------- Historique des versions ---------- */
 

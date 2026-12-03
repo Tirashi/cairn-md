@@ -10,12 +10,13 @@ const chargerJSZip = () => (promesseJSZip ??= import(URL_JSZIP).then((m) => m.de
 // ---------- Nom des fichiers ----------
 
 export function slug(titre) {
+  const tiret = ((titre || '').match(/^_+/) || [''])[0];   // « _Accueil » → « _accueil » (note épinglée)
   const s = (titre || '')
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  return s || 'sans-titre';
+  return tiret + s || 'sans-titre';
 }
 
 function dateDuJour(d = new Date()) {

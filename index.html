@@ -114,6 +114,7 @@
         <div id="menu-principal" class="menu" role="menu" aria-label="Actions" hidden>
           <button type="button" role="menuitem" data-menu="installer" id="menu-installer" class="accent" hidden>⤓ installer Cairn</button>
           <button type="button" role="menuitem" data-menu="imprimer" id="menu-imprimer" hidden>⎙ imprimer / PDF</button>
+          <button type="button" role="menuitem" data-menu="graphe">⊛ graphe</button>
           <button type="button" role="menuitem" data-menu="taches">☐ tâches ouvertes <span id="menu-taches-compte" class="muet"></span></button>
           <button type="button" role="menuitem" data-menu="export">$ export <span class="muet">.zip</span></button>
           <button type="button" role="menuitem" data-menu="import">$ import <span class="muet">.zip ou .md</span></button>
@@ -164,6 +165,26 @@
           <p id="taches-message" class="message message-note" role="alert"></p>
           <ul id="taches-liste" class="taches-liste" aria-label="Tâches ouvertes"></ul>
           <p id="taches-vide" class="muet vide" hidden>// aucune tâche ouverte : tout est coché</p>
+        </section>
+
+        <!-- Graphe des notes (page à part, direction A) -->
+        <section id="vue-graphe" class="vue-graphe" aria-labelledby="graphe-titre" hidden>
+          <div class="entete-note">
+            <a href="#/" class="bouton-retour bouton-retour-taches" aria-label="Retour à la liste">←</a>
+            <h2 id="graphe-titre" class="titre-taches">⊛ graphe</h2>
+            <span id="graphe-compte" class="muet"></span>
+          </div>
+          <div id="graphe-filtres" class="graphe-filtres" role="group" aria-label="Notes affichées"></div>
+          <div class="graphe-cadre">
+            <div id="graphe-zone" class="graphe-zone"></div>
+            <div id="graphe-bulle" class="graphe-bulle" hidden>
+              <strong id="graphe-bulle-titre"></strong>
+              <span id="graphe-bulle-infos" class="muet"></span>
+              <button type="button" id="graphe-ouvrir" class="bouton-lien accent">ouvrir →</button>
+            </div>
+            <p id="graphe-vide" class="muet vide" hidden>// aucune note à afficher</p>
+          </div>
+          <div id="graphe-legende" class="graphe-legende"></div>
         </section>
 
         <div id="note" class="note" hidden>

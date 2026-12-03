@@ -14,11 +14,14 @@ En local : servir le dossier avec n'importe quel serveur statique (les modules E
 
 ## Utilisation
 
-- **◷ aujourd'hui** ouvre un petit menu : aujourd'hui, demain, après-demain ou une date choisie. La note de ce jour (titre `2026-11-06`, dossier `journal/`) s'ouvre, ou est créée avec un petit modèle (`## À faire`, `- [ ]`, `## Notes`) : pratique pour préparer ses tâches à l'avance.
+- **◷ aujourd'hui** ouvre un petit menu : aujourd'hui, demain, après-demain ou une date choisie. La note de ce jour (titre `2026-11-06`, dossier `journal/`) s'ouvre, ou est créée avec un petit modèle (`## À faire`, `- [ ]`, `## Notes`) et le tag `a-trier` : pratique pour préparer ses tâches à l'avance.
 - **Listes** : Entrée après une ligne `- …`, `- [ ] …` ou `1. …` continue la liste ; Entrée sur un élément vide la termine.
 - **Cases à cocher** : `- [ ] tâche` devient une case dans l'aperçu ; la toucher coche la tâche (`- [x]`, barrée) et l'enregistre aussitôt.
 - **Tâches ouvertes** : menu `⋯` › « ☐ tâches ouvertes » (avec leur nombre) : toutes les cases non cochées de toutes les notes, les notes récentes d'abord, avec le nom de la note. Cocher la case coche dans la note ; toucher le texte ouvre la note ; ← pour revenir.
 - **Imprimer / PDF** : note ouverte, menu `⋯` › « ⎙ imprimer / PDF » (ou Ctrl+P). Seul le contenu est imprimé, fond blanc, avec le titre, le dossier, les tags et la date en haut ; choisir « Enregistrer en PDF » dans la fenêtre d'impression pour un fichier.
+- **Ordre des notes** : alphabétique (accents, majuscules et nombres compris : `note 2` avant `note 10`). Un titre qui commence par `_` (ex. `_Accueil`) passe en tête de la liste.
+- **Arborescence** (ordinateur) : ▾ / ▸ devant un dossier replie ou déplie ses sous-dossiers (retenu sur l'appareil).
+- **Graphe** : menu `⋯` › « ⊛ graphe » : toutes les notes en points reliés par leurs `[[liens]]` (couleur = dossier de premier niveau, taille = nombre de liens). Glisser pour déplacer, molette ou pincer pour zoomer ; toucher un point met en avant ses liens et propose « ouvrir → » (double-clic : ouvre directement). Filtres : tout, un dossier, les notes orphelines (sans aucun lien).
 - **+ nouvelle** crée une note « sans titre » : taper le titre, Entrée, puis le contenu en Markdown.
 - Enregistrement automatique une seconde après la dernière frappe (barre d'état : `○ modifié`, `● enregistré`) ; `Ctrl+S` force l'enregistrement.
 - `edit | split | view` : éditeur, les deux côte à côte (ordinateur), ou aperçu. En `split`, faire défiler l'un fait défiler l'autre, section par section. Sur téléphone, un seul panneau à la fois et ← pour revenir à la liste.

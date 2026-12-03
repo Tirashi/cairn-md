@@ -12,6 +12,7 @@ import { brancherPalette, ouvrirPalette } from './palette.js';
 import { enrichir, brancherCopie } from './rendu-avance.js';
 import { brancherDefilement } from './defilement.js';
 import { continuerListe } from './listes.js';
+import { brancherAnnulation } from './annuler.js';
 import { positionsDesCases, listerTaches, basculerCase } from './taches.js';
 import { ouvrirHistorique, brancherHistorique } from './historique.js';
 import { demander } from './dialogue.js';
@@ -24,6 +25,8 @@ const CLE_MODE = 'cairn-mode';
 const etroit = window.matchMedia('(max-width: 760px)');
 
 const $ = (id) => document.getElementById(id);
+
+let annulation = { reinitialiser() {} };   // remplacé par brancherAnnulation (annuler.js)
 
 const etat = {
   notes: [],          // toutes les notes, triées par updated_at décroissant
@@ -415,6 +418,7 @@ function afficherNote(note) {
   $('note-titre').value = note.title;
   $('note-titre').removeAttribute('aria-invalid');
   $('note-contenu').value = note.content;
+  annulation.reinitialiser();      // Ctrl+Z ne remonte pas dans la note précédente
   afficherMeta(note, slug(note.title) + '.md');
   appliquerMode();
   majEditeur();
@@ -912,6 +916,7 @@ function brancher() {
 
   // Contenu. Taper [[ ouvre la palette « lier une note ».
   const zone = $('note-contenu');
+  annulation = brancherAnnulation(zone);
   brancherPalette({ notes: () => etat.notes, courante: noteCourante });
   // Entrée dans une liste (- , - [ ] , 1. ) : la puce continue à la ligne suivante.
   zone.addEventListener('beforeinput', (e) => {

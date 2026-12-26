@@ -1427,6 +1427,11 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       const icones = manifeste.icons.filter((i) => i.type === 'image/png');
       verifier(manifeste.display === 'standalone' && icones.some((i) => i.sizes === '192x192') && icones.some((i) => i.sizes === '512x512')
         && icones.every((i) => fs.existsSync(path.join(RACINE, i.src))), 'manifeste : plein écran, icônes 192 et 512 présentes');
+      const page0 = fs.readFileSync(path.join(RACINE, 'index.html'), 'utf8');
+      const liens = [...page0.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+      const images = [...new Set([...liens, ...icones.map((i) => i.src)])];
+      const manquantes = images.filter((i) => !fs.existsSync(path.join(RACINE, i)) || !sw.includes("'" + i + "'"));
+      verifier(liens.length === 2 && manquantes.length === 0, 'icônes (onglet, iPhone, manifeste) : fichiers présents et dans sw.js' + (manquantes.length ? ' (manquent : ' + manquantes.join(', ') + ')' : ''));
 
       const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true, sw: true });
       await page.goto(base + '/');

@@ -4,17 +4,17 @@
 // - Bibliothèques du CDN (versions épinglées, donc immuables) et police : cache d'abord.
 // - Supabase et tout le reste : jamais mis en cache (les notes hors ligne sont dans IndexedDB).
 // Ajouter ici tout nouveau fichier de l'application (l'essai vérifie que js/ est complet).
-const VERSION = 'cairn-v1';
+const VERSION = 'cairn-v2';
 const COQUILLE = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/style.css',
   'assets/logo.svg',
-  'assets/icon-maskable.svg',
-  'assets/icon-192.png',
-  'assets/icon-512.png',
-  'assets/apple-touch-icon.png',
+  'assets/icone-papier-192.png',
+  'assets/icone-papier-512.png',
+  'assets/icone-papier-iphone.png',
+  'assets/icone-papier-onglet.png',
   'js/arbre.js',
   'js/auth.js',
   'js/config.js',

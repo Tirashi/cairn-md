@@ -24,7 +24,7 @@ Cycle : une **idée** tient en quelques lignes ici ; dès qu'on la travaille (ma
 - ✅ **Graphe des notes** (02/12, direction A : page à part) → [suivi](specs/suivi.md#ordre-épinglage-arborescence-a-trier-0212).
 
 ## Mises de côté (06/11, à reprendre si le besoin se fait sentir)
-- **Nouvelle icône** (12/11, **reprise le 26/12** : six essais générés avec Google Nano Banana 3, planche K6, choix en attente) : quatre séries proposées (taille/couleurs de l'actuelle ; galets en relief, terminal, coucher de soleil ; mélanges ; carnets empilés, carnet au cairn, carnets terminal), rien n'a plu. Dessins dans `maquettes/interface/archive/` (K*). Préférences notées : A (galets en relief) et C (coucher de soleil) plutôt aimées ; les carnets « pas mal ».
+- **Nouvelle icône** (12/11, ✅ **reprise et choisie le 26/12** : « papier découpé », générée avec Google Nano Banana 3 → [suivi](specs/suivi.md#icône-reprise-2612)) : quatre séries proposées (taille/couleurs de l'actuelle ; galets en relief, terminal, coucher de soleil ; mélanges ; carnets empilés, carnet au cairn, carnets terminal), rien n'a plu. Dessins dans `maquettes/interface/archive/` (K*). Préférences notées : A (galets en relief) et C (coucher de soleil) plutôt aimées ; les carnets « pas mal ».
 - **Plan de la note** : liste cliquable des titres `#` de la note ouverte, pour les longues notes.
 - **Palette de commandes** (`Ctrl+P`) : aller à une note ou lancer une action (nouvelle note, export, thème…) au clavier, en réutilisant la fenêtre « lier une note ».
 

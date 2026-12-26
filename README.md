@@ -66,3 +66,4 @@ En local : servir le dossier avec n'importe quel serveur statique (les modules E
 - [Mermaid](https://github.com/mermaid-js/mermaid) — Knut Sveidqvist et contributeurs, licence MIT, chargé à la demande depuis [jsDelivr](https://www.jsdelivr.com/package/npm/mermaid).
 - [JSZip](https://github.com/Stuk/jszip) — Stuart Knightley et contributeurs, licence MIT (ou GPLv3), chargé à la demande depuis [jsDelivr](https://www.jsdelivr.com/package/npm/jszip).
 - [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — JetBrains, licence SIL Open Font License 1.1, chargée depuis [Google Fonts](https://fonts.google.com/specimen/JetBrains+Mono).
+- Icône de l'application (« papier découpé ») — image générée avec [Nano Banana 3](https://ai.google.dev/gemini-api/docs/image-generation) (Google, API Gemini) à la demande de l'auteur, puis recadrée.

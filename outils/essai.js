@@ -776,7 +776,29 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       await page.keyboard.press('Enter');
       verifier((await zone()) === '```\n- dans le code\n', 'dans un bloc de code : Entrée normale');
       await page.keyboard.press('Control+z');
-      verifier(true, 'annulation possible');
+      verifier((await zone()) === '```\n- dans le code', 'Ctrl+Z annule la dernière saisie (' + JSON.stringify(await zone()) + ')');
+      await page.keyboard.press('Control+Shift+z');
+      verifier((await zone()) === '```\n- dans le code\n', 'Ctrl+Maj+Z rétablit');
+      await page.keyboard.press('Control+z');
+      await page.keyboard.press('Control+y');
+      verifier((await zone()) === '```\n- dans le code\n', 'Ctrl+Y rétablit aussi');
+
+      // Ctrl+Z ne doit pas ramener le texte d'une autre note : on vide cette note, on en ouvre une autre.
+      await page.keyboard.press('Control+a');
+      await page.keyboard.press('Delete');
+      verifier((await zone()) === '', 'note vidée');
+      await page.waitForFunction(() => /● enregistré \d/.test(document.getElementById('etat-sauvegarde').textContent));
+      await page.click('#bouton-nouvelle');
+      await page.waitForFunction((t) => document.getElementById('note-titre').value !== t, aujourdhui);
+      await page.waitForTimeout(300);
+      const avantUndo = await zone();
+      await page.focus('#note-contenu');
+      await page.keyboard.press('Control+z');
+      await page.waitForTimeout(100);
+      verifier((await zone()) === avantUndo, 'Ctrl+Z après changement de note : rien ne réapparaît (' + JSON.stringify((await zone()).slice(0, 40)) + ')');
+      // Retour à la note du jour pour la suite de l'essai.
+      await page.click('#bouton-jour'); await page.click('#menu-jour [data-decalage="0"]');
+      await page.waitForFunction((t) => document.getElementById('note-titre').value === t, aujourdhui);
 
       // Cases à cocher de l'aperçu : cliquer coche dans le Markdown et enregistre.
       await page.fill('#note-contenu', '- [ ] un\n- [x] deux\n- [ ] \n```\n- [ ] code\n```\n> 1. [ ] cité\n- a\n  - [ ] imbriqué');

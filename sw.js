@@ -17,6 +17,7 @@ const COQUILLE = [
   'assets/icone-papier-onglet.png',
   'js/arbre.js',
   'js/auth.js',
+  'js/annuler.js',
   'js/config.js',
   'js/dialogue.js',
   'js/export.js',

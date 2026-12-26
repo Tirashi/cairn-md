@@ -19,8 +19,15 @@
   --code-nombre: #e39b7b;
   --code-commentaire: #6f747c;
   --rayon: 6px;
-  --police: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --police-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;   /* écriture et code, dans tous les styles */
+  --police: var(--police-code);
 }
+
+[data-style="papier"] { --police: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+[data-style="page"] { --police: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif; --police-texte: 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+
+/* Textes et symboles propres au style terminal, ou aux styles sobres (css/sobre.css). */
+:root:not(.sobre) .t-sobre, .sobre .t-term, #bouton-dossiers { display: none; }
 
 [data-theme="light"] {
   --bg: #f6f6f4;
@@ -61,7 +68,7 @@ body {
 [hidden] { display: none !important; }
 
 a { color: var(--accent); }
-code, kbd { font-family: inherit; }
+code, kbd { font-family: var(--police-code); }
 code { background: var(--code-bg); padding: 0 4px; border-radius: 3px; }
 
 .accent { color: var(--accent); }
@@ -332,7 +339,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .editeur-fond, .editeur-saisie {
   margin: 0;
   padding: 14px 16px 40vh calc(var(--gouttiere) + 6px);
-  font-family: var(--police);
+  font-family: var(--police-code);
   font-size: inherit;
   line-height: inherit;
   letter-spacing: 0;
@@ -787,12 +794,25 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .import-details li { padding: 2px 0; overflow-wrap: anywhere; }
 .case { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 12px; color: var(--text); }
 .case input { width: 18px; height: 18px; accent-color: var(--accent); }
-.import-progression { margin: 0; font-family: inherit; font-size: 13px; white-space: pre-wrap; color: var(--text); }
+.import-progression { margin: 0; font-family: var(--police-code); font-size: 13px; white-space: pre-wrap; color: var(--text); }
+
+/* Fenêtre « apparence » */
+.styles-choix { display: flex; flex-direction: column; gap: 8px; }
+.styles-choix button { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--rayon); background: transparent; color: var(--text); text-align: left; }
+.styles-choix button > span:last-child { display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; }
+.styles-choix .muet { font-size: 12px; }
+.styles-choix button[aria-pressed="true"], .lumiere-choix button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-fond); }
+.style-aa { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--border); font-size: 20px; }
+.aa-terminal { background: #121212; color: #f0b45a; font-family: var(--police-code); font-weight: 700; }
+.aa-papier { background: #2c2a28; color: #e7e3dc; font-family: Inter, system-ui, sans-serif; font-weight: 600; }
+.aa-page { background: #161616; color: #dcdcda; font-family: 'Source Serif 4', Georgia, serif; }
+.lumiere-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lumiere-choix button { min-height: 44px; border: 1px solid var(--border); border-radius: var(--rayon); background: transparent; color: var(--text); font-size: 13px; }
 
 .versions { display: flex; flex-direction: column; gap: 10px; }
 .version { border: 1px solid var(--border); border-radius: var(--rayon); overflow: hidden; }
 .version-tete { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); }
-.version-texte { margin: 0; padding: 10px; max-height: 28vh; overflow: auto; font-family: inherit; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+.version-texte { margin: 0; padding: 10px; max-height: 28vh; overflow: auto; font-family: var(--police-code); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
 .ligne-propre.cote-cairn { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
 .ligne-propre.cote-fichier { color: var(--accent); background: var(--accent-fond); }
 .detail-choix { display: flex; flex-direction: column; gap: 8px; }
@@ -978,6 +998,7 @@ button.historique-version:hover { background: var(--surface); }
   html, body, .appli, .colonnes, .col-note, .note, .panneaux, .panneau-apercu {
     display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; position: static !important; background: #fff !important;
   }
+  .apercu { font-family: var(--police-texte, var(--police)); }
   .barre-haut, .col-dossiers, .col-liste, .entete-note, .meta-note, .barre-etat, .panneau-edition,
   #liens-entrants, #note-renommage, #note-message, #note-vide, #vue-taches, .carte-installation, dialog, .menu, .bouton-copier {
     display: none !important;

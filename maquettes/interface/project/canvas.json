@@ -1,74 +1,7 @@
 {
   "v": 3,
   "attachments": {},
-  "boards": {
-    "S-A-ordinateur.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1280,
-      "h": 820,
-      "title": "Ordinateur",
-      "expand": "fill"
-    },
-    "S-A-liste.dc.html": {
-      "x": 1360,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "Téléphone · liste"
-    },
-    "S-A-note.dc.html": {
-      "x": 1830,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "Téléphone · note"
-    },
-    "S-B-ordinateur.dc.html": {
-      "x": 0,
-      "y": 1240,
-      "w": 1280,
-      "h": 820,
-      "title": "Ordinateur",
-      "expand": "fill"
-    },
-    "S-B-liste.dc.html": {
-      "x": 1360,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "Téléphone · liste"
-    },
-    "S-B-note.dc.html": {
-      "x": 1830,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "Téléphone · note"
-    },
-    "S-C-ordinateur.dc.html": {
-      "x": 0,
-      "y": 2480,
-      "w": 1280,
-      "h": 820,
-      "title": "Ordinateur",
-      "expand": "fill"
-    },
-    "S-C-liste.dc.html": {
-      "x": 1360,
-      "y": 2480,
-      "w": 390,
-      "h": 844,
-      "title": "Téléphone · liste"
-    },
-    "S-C-note.dc.html": {
-      "x": 1830,
-      "y": 2480,
-      "w": 390,
-      "h": 844,
-      "title": "Téléphone · note"
-    }
-  },
+  "boards": {},
   "createdOnFiles": {
     "at": "2026-11-05T14:00:00Z",
     "v": 1
@@ -78,47 +11,19 @@
     "view": "canvas"
   },
   "noteOrder": [
-    "tA",
-    "tB",
-    "tC"
+    "tV"
   ],
   "notes": {
-    "tA": {
+    "tV": {
       "kind": "title1",
-      "maxW": 2220,
-      "text": "A · Terminal apaisé",
+      "maxW": 860,
+      "text": "Aucun choix en cours",
       "w": 240,
       "x": 0,
-      "y": -240
-    },
-    "tB": {
-      "kind": "title1",
-      "maxW": 2220,
-      "text": "B · Papier",
-      "w": 240,
-      "x": 0,
-      "y": 1000
-    },
-    "tC": {
-      "kind": "title1",
-      "maxW": 2220,
-      "text": "C · Page nue",
-      "w": 240,
-      "x": 0,
-      "y": 2240
+      "y": 0
     }
   },
-  "order": [
-    "S-A-ordinateur.dc.html",
-    "S-A-liste.dc.html",
-    "S-A-note.dc.html",
-    "S-B-ordinateur.dc.html",
-    "S-B-liste.dc.html",
-    "S-B-note.dc.html",
-    "S-C-ordinateur.dc.html",
-    "S-C-liste.dc.html",
-    "S-C-note.dc.html"
-  ],
+  "order": [],
   "pages": [],
   "title": "Cairn — maquette"
 }

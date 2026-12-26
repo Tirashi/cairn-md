@@ -1,0 +1,310 @@
+/* Cairn — styles sobres « Papier » et « Page nue » (écran seulement ; Terminal = style.css seul).
+   .sobre = commun aux deux ; [data-style="…"] = propre à un style. L'écriture reste en JetBrains Mono. */
+
+[data-style="papier"] {
+  --bg: #2c2a28; --fond-nav: #1d1c1a; --fond-liste: #242321;
+  --surface: #35322f; --text: #e7e3dc; --muted: #a8a298; --faible: #9a948a;
+  --accent: #e3b06a; --accent-texte: #1d1c1a; --accent-fond: rgba(227, 176, 106, 0.13);
+  --border: #413d39; --code-bg: #23211f; --rayon: 8px;
+  --code-mot: #e3b06a; --code-commentaire: #9a948a;
+}
+[data-style="papier"][data-theme="light"] {
+  --bg: #fbf9f4; --fond-nav: #e9e4da; --fond-liste: #f3efe7;
+  --surface: #e6dfd2; --text: #2b2824; --muted: #655e53; --faible: #6b6357;
+  --accent: #85530f; --accent-texte: #ffffff; --accent-fond: rgba(133, 83, 15, 0.10);
+  --border: #d9d2c5; --code-bg: #f1ece2;
+  --code-mot: #85530f; --code-commentaire: #6b6357;
+}
+[data-style="page"] {
+  --bg: #161616; --fond-nav: #1e1e1e; --fond-liste: #161616;
+  --surface: #232323; --text: #dcdcda; --muted: #989895; --faible: #868683;
+  --accent: #dcdcda; --accent-texte: #161616; --accent-fond: rgba(220, 220, 218, 0.09);
+  --border: #2b2b2b; --code-bg: #1e1e1e; --rayon: 8px;
+  --code-mot: #dcdcda; --code-fonction: #a9bccb; --code-chaine: #aebfa3; --code-nombre: #cbb09f; --code-commentaire: #868683;
+}
+[data-style="page"][data-theme="light"] {
+  --bg: #fbfbf9; --fond-nav: #ffffff; --fond-liste: #fbfbf9;
+  --surface: #eeeeeb; --text: #232322; --muted: #63635f; --faible: #71716d;
+  --accent: #232322; --accent-texte: #fbfbf9; --accent-fond: rgba(35, 35, 34, 0.07);
+  --border: #e2e2de; --code-bg: #f1f1ee;
+  --code-mot: #232322; --code-fonction: #35566e; --code-chaine: #47613a; --code-nombre: #8a4e33; --code-commentaire: #71716d;
+}
+
+/* ---------- Commun ---------- */
+
+.sobre body { font-size: 15px; }
+.sobre .icone { width: 20px; height: 20px; flex: 0 0 auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sobre .marque { font-weight: 700; }
+.sobre .barre-haut .marque img { display: none; }
+.sobre .curseur { display: none; }
+.sobre .bouton-principal, .sobre .bouton-danger { font-weight: 600; }
+.sobre .champ-etiquette::first-letter, .sobre .dialogue-boutons button::first-letter, .sobre #connexion-bouton::first-letter,
+.sobre .lumiere-choix button::first-letter, .sobre .muet.vide::first-letter { text-transform: uppercase; }
+.sobre .carte, .sobre .dialogue, .sobre .palette, .sobre .menu, .sobre .panneau-filtres, .sobre .suggestions { background: var(--fond-liste); }
+.sobre[data-style="page"] .carte, .sobre[data-style="page"] .dialogue, .sobre[data-style="page"] .palette, .sobre[data-style="page"] .menu,
+.sobre[data-style="page"] .panneau-filtres, .sobre[data-style="page"] .suggestions { background: var(--fond-nav); }
+.sobre .palette, .sobre .suggestions { border-color: var(--border); }
+.sobre .dialogue, .sobre .palette, .sobre .carte { border-radius: 14px; }
+.sobre .menu { border-radius: 12px; padding: 6px; }
+.sobre .menu button { border-radius: 8px; font-size: 14px; }
+.sobre .menu button:hover, .sobre .menu button:focus-visible { color: var(--text); }
+.sobre .titre-section { font-size: 12px; letter-spacing: 0; text-transform: lowercase; color: var(--muted); }
+.sobre .titre-section::first-letter { text-transform: uppercase; }
+
+/* Boutons de barre : une icône, sans cadre */
+.sobre .barre-haut .bouton-discret, .sobre .entete-note .bouton-discret, .sobre .barre-haut .bouton-principal {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 8px; color: var(--muted); background: transparent;
+}
+.sobre .barre-haut .bouton-discret:hover, .sobre .entete-note .bouton-discret:hover, .sobre .barre-haut .bouton-principal:hover,
+.sobre .barre-haut [aria-expanded="true"].bouton-discret { background: var(--surface); color: var(--text); }
+.sobre .barre-haut [data-action="theme"], .sobre .barre-haut #bouton-deconnexion { display: none; }
+.sobre .menu-mobile { display: block; }
+.sobre .zone-jour #menu-jour { z-index: 30; }
+
+/* Recherche */
+.sobre .recherche { min-width: 0; height: 40px; border: 0; background: var(--surface); color: var(--muted); border-radius: 8px; }
+.sobre .recherche:focus-within { box-shadow: none; }
+.sobre .recherche kbd { display: none; }
+.sobre .recherche input::placeholder { color: var(--muted); opacity: 1; }
+.sobre .recherche input { font-size: 14px; }
+.sobre .bouton-filtres { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; }
+.sobre .panneau-filtres { border-radius: 12px; }
+
+/* Barre et colonnes */
+.sobre .barre-haut { border-bottom: 0; }
+.sobre .col-dossiers { background: var(--fond-nav); border: 0; padding: 8px 12px 16px; }
+.sobre .col-liste { background: var(--fond-liste); border: 0; }
+.sobre .barre-etat { border: 0; background: var(--bg); color: var(--faible); font-size: 12px; }
+.sobre .etat-utilisateur { display: none; }
+
+/* Dossiers et tags */
+.sobre .nav-prefixe { display: none; }
+.sobre .ligne-arbre { padding-left: calc(var(--niveau, 0) * 16px); }
+.sobre .ligne-nav { min-height: 34px; margin: 0; padding: 0 12px; border-radius: 8px; font-size: 14px; color: var(--muted); justify-content: space-between; }
+.sobre .ligne-nav[aria-current="true"] { box-shadow: none; }
+.sobre .ligne-nav[aria-current="true"] .nav-nom { color: var(--text); font-weight: 500; }
+.sobre .arbre .pli-vide { display: none; }
+.sobre .arbre .bouton-replier { order: 2; width: 24px; }
+.sobre .arbre .bouton-mv { order: 3; }
+.sobre .bouton-mv { border: 0; font-size: 12px; }
+.sobre .col-dossiers > .titre-section { display: none; }
+.sobre .nuage-tags { padding: 18px 12px 0; gap: 2px 14px; }
+.sobre .puce-tag { padding: 0; border: 0; font-size: 13px; }
+.sobre .puce-tag[aria-current="true"] { background: transparent; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.sobre .nuage-tags .nav-compte { display: none; }
+
+/* Liste */
+.sobre .entete-liste { border: 0; padding: 4px 22px 8px; font-size: 13px; }
+.sobre .filtre-actif { color: var(--muted); }
+.sobre .liste-notes li { border: 0; }
+.sobre .liste-notes a { margin: 0 8px 2px; padding: 11px 14px; border-radius: 10px; gap: 3px; }
+.sobre .liste-notes a[aria-current="true"] { box-shadow: none; }
+.sobre .ln-haut { align-items: baseline; }
+.sobre .ln-nom { font-size: 14px; font-weight: 600; }
+.sobre .ln-date { font-size: 12px; }
+.sobre .ln-extrait { font-size: 13px; }
+.sobre .ln-meta { font-size: 12px; }
+
+/* En-tête de la note : modes et outils, puis le titre en grand, puis dossier et tags */
+.sobre .note { container-type: inline-size; }
+.sobre .entete-note, .sobre .meta-note, .sobre .barre-haut { flex-shrink: 0; }
+.sobre .entete-note { flex-wrap: wrap; border: 0; padding: 8px 16px 0 40px; gap: 4px; min-height: 56px; }
+.sobre .bouton-retour { margin-left: -12px; }
+.sobre .bascule { order: 1; margin-right: auto; border: 0; gap: 18px; overflow: visible; }
+.sobre .bascule button { padding: 0; font-size: 13px; min-height: 40px; border-radius: 4px; }
+.sobre .bascule button[aria-pressed="true"] { background: transparent; color: var(--text); font-weight: 600; }
+.sobre .bouton-lier, .sobre .bouton-historique { order: 2; }
+.sobre #bouton-supprimer { order: 3; }
+.sobre #bouton-supprimer:hover { color: var(--erreur); }
+.sobre .titre-note { order: 5; flex: 1 0 100%; padding: 10px 0 0; }
+.sobre .titre-note input { height: auto; padding: 2px 0; border: 0; font-size: 27px; line-height: 1.3; letter-spacing: -0.01em; text-overflow: ellipsis; }
+.sobre .titre-taches { font-size: 20px; font-weight: 700; }
+.sobre .vue-taches .entete-note, .sobre .vue-graphe .entete-note { padding-left: 24px; }
+.sobre .vue-taches .bouton-retour, .sobre .vue-graphe .bouton-retour { margin-left: 0; }
+.sobre .taches-liste { padding: 0 32px; }
+.sobre .tache { font-size: 15px; border-color: transparent; }
+.sobre .tache-note { font-size: 13px; }
+
+.sobre .meta-note { border: 0; padding: 0 40px 6px; gap: 2px 14px; align-items: center; }
+.sobre .champ-dossier { flex: 0 1 auto; max-width: 100%; }
+.sobre .invite-dossier { height: 34px; padding: 0; border: 0; border-radius: 0; }
+.sobre .invite-dossier:focus-within { box-shadow: 0 1px 0 var(--accent); }
+.sobre .invite-dossier input { padding: 0; font-size: 13px; color: var(--muted); field-sizing: content; min-width: 60px; max-width: 320px; flex: 0 1 auto; }
+.sobre .nom-fichier { display: none; }
+.sobre #suggestions-dossiers { min-width: 260px; }
+.sobre .tags-note { flex: 0 1 auto; gap: 4px 12px; min-height: 34px; }
+.sobre .puce { padding: 0; border: 0; color: var(--muted); font-size: 13px; }
+.sobre .puce button { opacity: 0; min-width: 20px; }
+.sobre .puce:hover button, .sobre .puce button:focus-visible { opacity: 1; }
+.sobre .bouton-tag { border: 0; padding: 0; font-size: 13px; color: var(--faible); }
+@media (hover: none) { .sobre .puce button { opacity: 1; } }
+
+/* Écriture : JetBrains Mono, sans numéros de ligne, signes en gris */
+.sobre .editeur { --gouttiere: 0px; font-size: 15px; line-height: 1.8; }
+.sobre .editeur-fond, .sobre .editeur-saisie { padding: 14px var(--marge) 40vh; }
+.sobre .ed-ligne::before { display: none; }
+.sobre .md-titre { color: var(--text); text-shadow: 0 0 0.6px currentColor; }
+.sobre .md-marque, .sobre .md-citation { color: var(--faible); }
+.sobre .md-lien-note { background: none; }
+.sobre { --marge: 40px; }
+.sobre .note[data-mode="split"] .panneau-edition { border-right-color: var(--border); }
+
+/* Lecture */
+.sobre .apercu { padding: 14px var(--marge) 40px; font-size: 15px; line-height: 1.7; }
+.sobre .note[data-mode="view"] .apercu > *, .sobre .note[data-mode="view"] .liens-entrants { max-width: 660px; }
+.sobre .note[data-mode="view"] .liens-entrants { max-width: calc(660px + 2 * var(--marge)); }
+.sobre .apercu h1 { font-size: 23px; font-weight: 700; margin-top: 26px; }
+.sobre .apercu h2 { font-size: 18px; font-weight: 600; margin: 26px 0 10px; }
+.sobre .apercu h3, .sobre .apercu h4, .sobre .apercu h5, .sobre .apercu h6 { font-size: 16px; font-weight: 600; margin: 20px 0 8px; }
+.sobre .apercu > :first-child { margin-top: 0; }
+.sobre .apercu p, .sobre .apercu ul, .sobre .apercu ol { margin-bottom: 14px; }
+.sobre .apercu li { margin: 4px 0; }
+.sobre .apercu a, .sobre .apercu a.lien-note { border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 4px; }
+.sobre .apercu a:hover { text-decoration-color: currentColor; }
+.sobre .apercu a.lien-absent { text-decoration-style: dashed; }
+.sobre .apercu blockquote { font-style: normal; }
+.sobre .apercu blockquote > :last-child { margin-bottom: 0; }
+.sobre .apercu .bloc-code figcaption, .sobre .bouton-copier { font-family: var(--police); }
+.sobre .apercu pre, .sobre .apercu .bloc-code { border-color: transparent; }
+.sobre .apercu pre { padding: 14px 16px; }
+.sobre .apercu code { font-size: 13px; }
+.sobre .liens-entrants { border: 0; padding: 12px var(--marge) 24px; font-size: 14px; }
+
+.sobre .apercu input[type="checkbox"], .sobre .tache input {
+  appearance: none; display: inline-block; overflow: hidden; vertical-align: -3px; width: 17px; height: 17px; margin-right: 10px;
+  border: 1.5px solid var(--muted); border-radius: 5px; background: transparent;
+}
+.sobre .tache input { margin-right: 0; }
+.sobre .apercu input[type="checkbox"]:checked, .sobre .tache input:checked { background: var(--muted); }
+.sobre .apercu input[type="checkbox"]:checked::before, .sobre .tache input:checked::before {
+  content: ''; display: block; margin: 2px; width: 10px; height: 10px; background: var(--bg); clip-path: polygon(14% 46%, 0 62%, 40% 98%, 100% 22%, 84% 8%, 38% 68%);
+}
+
+/* ---------- Page nue ---------- */
+
+[data-style="page"] body { font-size: 16px; }
+[data-style="page"] .apercu, [data-style="page"] .titre-note input { font-family: var(--police-texte); }
+[data-style="page"] .apercu { font-size: 18px; line-height: 1.65; }
+[data-style="page"] .apercu h1 { font-size: 27px; font-weight: 600; }
+[data-style="page"] .apercu h2 { font-size: 22px; }
+[data-style="page"] .apercu h3, [data-style="page"] .apercu h4, [data-style="page"] .apercu h5, [data-style="page"] .apercu h6 { font-size: 19px; }
+[data-style="page"] .apercu code { font-size: 14px; }
+[data-style="page"] .titre-note input { font-size: 34px; font-weight: 600; line-height: 1.2; }
+[data-style="page"] .bascule button, [data-style="page"] .invite-dossier input, [data-style="page"] .puce, [data-style="page"] .bouton-tag { font-size: 14px; }
+[data-style="page"] .ln-extrait, [data-style="page"] .ln-meta { display: none; }
+[data-style="page"] .ln-nom { font-size: 17px; font-weight: 400; }
+[data-style="page"] .ln-date { font-size: 13px; }
+[data-style="page"] .liste-notes a { padding: 8px 14px; }
+[data-style="page"] .liste-notes a[aria-current="true"] { background: transparent; }
+[data-style="page"] .liste-notes a[aria-current="true"] .ln-nom { font-weight: 600; }
+[data-style="page"] .ligne-nav { font-size: 16px; }
+
+/* ---------- Ordinateur ---------- */
+
+@media (min-width: 761px) {
+  .sobre .appli { position: relative; }
+  .sobre .menu-note { display: none; }
+  .sobre .barre-haut { flex-wrap: nowrap; gap: 0; height: 68px; padding: 0 24px 0 0; }
+  .sobre .recherche { order: 1; }
+  .sobre #bouton-nouvelle { order: 2; }
+  .sobre .barre-haut .espace { order: 3; }
+  .sobre .zone-jour { order: 4; }
+  .sobre .barre-haut > .menu-zone:not(.zone-jour) { order: 5; }
+
+  [data-style="papier"] .barre-haut { background: linear-gradient(90deg, var(--fond-nav) 0 220px, var(--fond-liste) 220px 540px, var(--bg) 540px); }
+  [data-style="papier"] .colonnes { grid-template-columns: 220px 320px minmax(0, 1fr); }
+  [data-style="papier"] .barre-haut .marque { flex: 0 0 220px; padding-left: 24px; }
+  [data-style="papier"] .recherche { flex: 0 0 240px; margin-left: 16px; }
+  [data-style="papier"] #bouton-nouvelle { flex: 0 0 40px; margin: 0 16px 0 8px; background: var(--surface); color: var(--text); }
+  [data-style="papier"] .panneau-filtres { left: 236px; }
+  [data-style="papier"] .barre-etat { background: linear-gradient(90deg, var(--fond-nav) 0 220px, var(--fond-liste) 220px 540px, var(--bg) 540px); }
+
+  [data-style="page"] .colonnes { grid-template-columns: 300px minmax(0, 1fr); }
+  [data-style="page"] .col-liste { border-right: 1px solid var(--border); }
+  [data-style="page"] .barre-haut, [data-style="page"] .barre-etat { background: linear-gradient(90deg, transparent 299px, var(--border) 299px 300px, transparent 300px); }
+  [data-style="page"] .barre-haut .marque { display: none; }
+  [data-style="page"] #bouton-dossiers { display: inline-flex; margin-left: 12px; }
+  [data-style="page"] .recherche { margin-left: 116px; }
+  [data-style="page"] .zone-jour { order: 1; }
+  [data-style="page"] .zone-jour .menu { left: 0; right: auto; }
+  [data-style="page"] .panneau-filtres { left: 12px; }
+  /* Dossiers : volet ouvert par ☰ */
+  [data-style="page"] .col-dossiers { display: none; position: absolute; z-index: 22; top: 64px; left: 12px; width: 288px; max-height: calc(100% - 110px); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+  [data-style="page"] .volet-ouvert .col-dossiers { display: block; }
+  /* Texte centré, 660 px au plus */
+  [data-style="page"] .note[data-mode="view"], [data-style="page"] .note[data-mode="edit"] { --marge: max(40px, calc((100cqw - 660px) / 2)); }
+  [data-style="page"] .note:not([data-mode="split"]) .titre-note { padding-inline: calc(var(--marge) - 40px) 0; }
+  [data-style="page"] .note:not([data-mode="split"]) .meta-note { padding-inline: var(--marge); }
+}
+
+/* Assez large : la barre du haut et l'en-tête de la note partagent la même ligne */
+@media (min-width: 1180px) {
+  .sobre .barre-haut { position: absolute; z-index: 21; inset: 0 0 auto; background: none; pointer-events: none; }
+  .sobre .barre-haut > * { pointer-events: auto; }
+  .sobre .barre-haut .espace { pointer-events: none; }
+  .sobre .col-liste { border-top: 68px solid var(--fond-liste); }
+  [data-style="papier"] .col-dossiers { border-top: 68px solid var(--fond-nav); padding-top: 8px; }
+  .sobre .col-note { padding-top: 6px; }
+  .sobre .entete-note { padding-right: 16px; }
+  .sobre .entete-note::after { content: ''; order: 4; flex: 0 0 88px; }
+  [data-style="page"] .entete-note::after { flex-basis: 48px; }
+  .sobre #note-vide { margin-top: 68px; padding: 16px 40px; }
+}
+
+/* Recherche réduite à une loupe : page nue sur ordinateur, et téléphone */
+@media (min-width: 761px) {
+  [data-style="page"] .recherche:not(:focus-within, :has(input:not(:placeholder-shown), [aria-expanded="true"])) { flex: 0 0 40px; padding: 0 10px; gap: 0; background: transparent; cursor: pointer; }
+  [data-style="page"] .recherche:not(:focus-within, :has(input:not(:placeholder-shown), [aria-expanded="true"])) > :not(.icone) { flex: 0 0 0; width: 0; min-width: 0; margin: 0; opacity: 0; overflow: hidden; }
+  [data-style="page"] .recherche:is(:focus-within, :has(input:not(:placeholder-shown), [aria-expanded="true"])) { position: absolute; z-index: 5; left: 56px; width: 232px; margin: 0; }
+}
+
+/* ---------- Téléphone ---------- */
+
+@media (max-width: 760px) {
+  .sobre { --marge: 24px; }
+  .sobre .barre-haut { gap: 0; min-height: 64px; padding: 8px 10px 4px 24px; background: var(--fond-liste); }
+  .sobre .barre-haut .marque { font-size: 22px; margin-right: auto; }
+  .sobre .barre-haut .bouton-discret, .sobre .entete-note .bouton-discret { width: 44px; min-width: 44px; min-height: 44px; }
+  .sobre .barre-haut .zone-jour { margin-left: 0; }
+  .sobre .recherche { order: 0; }
+  .sobre .recherche input { font-size: 16px; }
+  .sobre .recherche:not(:focus-within, :has(input:not(:placeholder-shown), [aria-expanded="true"])) { flex: 0 0 44px; height: 44px; padding: 0 12px; gap: 0; background: transparent; }
+  .sobre .recherche:not(:focus-within, :has(input:not(:placeholder-shown), [aria-expanded="true"])) > :not(.icone) { flex: 0 0 0; width: 0; min-width: 0; margin: 0; opacity: 0; overflow: hidden; }
+  .sobre .recherche:is(:focus-within, :has(input:not(:placeholder-shown), [aria-expanded="true"])) { order: 3; flex: 1 0 calc(100% - 14px); height: 44px; margin: 4px 14px 4px 0; width: auto; }
+  .sobre .recherche:is(:focus-within, :has(input:not(:placeholder-shown), [aria-expanded="true"])) .bouton-filtres { min-width: 44px; height: 44px; margin-right: -12px; }
+  .sobre #bouton-nouvelle { position: fixed; z-index: 12; right: 20px; bottom: calc(48px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: var(--accent-texte); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+  .sobre #bouton-nouvelle .icone { width: 26px; height: 26px; }
+  .sobre .liste-notes { padding-bottom: 90px; }
+  .sobre .nav-mobile { border: 0; padding: 0 24px; }
+  .sobre .entete-liste { padding: 4px 24px 8px; }
+  .sobre .filtre-actif { display: none; }
+  .sobre .liste-notes a { margin: 0 10px 2px; }
+  .sobre .liste-notes a, .sobre .ligne-nav { min-height: 44px; }
+  .sobre .sous-dossiers .ligne-nav { padding: 0; width: 100%; }
+  .sobre .sous-dossiers li { display: flex; }
+  .sobre .miette + .miette::before { content: '›'; margin: 0 6px; color: var(--faible); }
+  .sobre .miette[aria-current="true"] { font-weight: 600; }
+  .sobre .barre-etat { background: var(--fond-liste); padding: 0 24px; }
+  .sobre .appli[data-vue="note"] .barre-etat { background: var(--bg); }
+
+  /* Note ouverte : une seule ligne d'outils, le menu à droite */
+  .sobre .appli { position: relative; }
+  .sobre .appli[data-vue="note"] .barre-haut { position: absolute; z-index: 21; top: 6px; right: 8px; min-height: 0; padding: 0; background: none; }
+  .sobre .appli[data-vue="note"] .barre-haut > :not(.menu-zone:not(.zone-jour)) { display: none; }
+  .sobre .entete-note { padding: 6px 52px 0 24px; }
+  .sobre .entete-note .bouton-retour { margin-left: -14px; }
+  .sobre .titre-note { margin-right: -28px; padding-top: 4px; }
+  .sobre .vue-taches .entete-note, .sobre .vue-graphe .entete-note { padding-left: 24px; }
+  .sobre .vue-taches .bouton-retour, .sobre .vue-graphe .bouton-retour { margin-left: -14px; }
+  .sobre .bascule button { padding: 0 2px; min-height: 44px; }
+  .sobre .meta-note { padding: 0 24px 6px; }
+  .sobre .taches-liste { padding: 0 24px; }
+  .sobre .editeur { font-size: 15px; --gouttiere: 0px; }
+  .sobre .apercu { font-size: 16px; }
+  [data-style="page"] .apercu { font-size: 18px; }
+  [data-style="page"] .titre-note input { font-size: 29px; }
+  .sobre .invite-dossier, .sobre .puce, .sobre .bouton-tag { height: 44px; min-height: 0; }
+  .sobre .puce button { min-width: 32px; height: 44px; }
+  .sobre .invite-dossier input { font-size: 16px; }
+}

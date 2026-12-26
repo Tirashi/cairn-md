@@ -53,6 +53,10 @@ En local : servir le dossier avec n'importe quel serveur statique (les modules E
 - **Plusieurs appareils** : en revenant sur Cairn (appli rouverte, onglet repris) puis toutes les 60 s tant qu'il est affiché, les notes modifiées ou supprimées ailleurs sont reprises (« ↻ mise à jour depuis un autre appareil »). Seuls les identifiants et dates sont demandés, puis le contenu des seules notes changées : quelques Ko, pour rester loin des limites de Supabase. Si une note a été modifiée sur deux appareils à la fois, rien n'est écrasé : la fenêtre de conflit compare les deux versions.
 - Deux notes ne peuvent pas avoir le même titre (sans tenir compte des majuscules), pour que les liens `[[Titre]]` restent sans ambiguïté.
 
+## Apparence
+
+Trois styles au choix dans le menu `⋯` › apparence, chacun en sombre et en clair : **Terminal** (par défaut), **Papier** (gris chauds, en couches) et **Page nue** (le texte et presque rien d'autre). Le choix est retenu sur chaque appareil.
+
 ## Essais
 
 `node outils/essai.js` (nécessite Playwright) : sert le dépôt en local, remplace `supabase-js` par un faux backend en mémoire ([`outils/faux-supabase.js`](outils/faux-supabase.js), compte `essai@cairn.local` / `secret`) et vérifie la connexion, le thème, les notes (création, édition, sauvegarde automatique, titres en double, panne réseau, suppression), l'aperçu Markdown assaini, les dossiers, tags, recherche, liens et renommages, le code coloré et mermaid, l'historique des versions, l'export et l'import, le hors ligne (copie locale, file d'attente, conflits, déconnexion), l'application installable (service worker, cache, ouverture sans réseau, carte d'installation) et l'affichage sur téléphone. `marked` et `DOMPurify` sont pris sur le registre npm (même version que le CDN) et gardés dans `outils/.cache/`. Lancé aussi par la CI à chaque push.
@@ -67,3 +71,5 @@ En local : servir le dossier avec n'importe quel serveur statique (les modules E
 - [JSZip](https://github.com/Stuk/jszip) — Stuart Knightley et contributeurs, licence MIT (ou GPLv3), chargé à la demande depuis [jsDelivr](https://www.jsdelivr.com/package/npm/jszip).
 - [JetBrains Mono](https://www.jetbrains.com/lp/mono/) — JetBrains, licence SIL Open Font License 1.1, chargée depuis [Google Fonts](https://fonts.google.com/specimen/JetBrains+Mono).
 - Icône de l'application (« papier découpé ») — image générée avec [Nano Banana 3](https://ai.google.dev/gemini-api/docs/image-generation) (Google, API Gemini) à la demande de l'auteur, puis recadrée.
+- [Inter](https://rsms.me/inter/) (style Papier) — Rasmus Andersson, licence SIL Open Font License 1.1, chargée depuis [Google Fonts](https://fonts.google.com/specimen/Inter)
+- [Source Sans 3](https://github.com/adobe-fonts/source-sans) et [Source Serif 4](https://github.com/adobe-fonts/source-serif) (style Page nue) — Adobe (Paul D. Hunt, Frank Grießhammer), licence SIL Open Font License 1.1, chargées depuis Google Fonts ([Sans](https://fonts.google.com/specimen/Source+Sans+3), [Serif](https://fonts.google.com/specimen/Source+Serif+4))

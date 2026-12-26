@@ -1,8 +1,9 @@
 // Fenêtre « historique » d'une note (direction A de la maquette) : versions groupées par
 // période, différences entre la version choisie et l'actuelle, « voir » et « restaurer ».
 // Les versions sont créées et triées par la base (supabase/versions.sql).
+import { nomNote } from './noms.js';
 import { listerVersions, restaurerVersion } from './notes.js';
-import { differences, slug } from './export.js';
+import { differences } from './export.js';
 import { rendre } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -127,7 +128,7 @@ async function restaurer() {
 /** Ouvre l'historique de `note` ; `surRestaure(note)` reçoit la note restaurée. */
 export async function ouvrirHistorique(note, surRestaure) {
   ouvert = { note, versions: [], choisie: 0, vue: 'diff', surRestaure };
-  $('historique-nom').textContent = slug(note.title) + '.md';
+  $('historique-nom').textContent = nomNote(note.title);
   $('historique-compte').textContent = '';
   $('historique-liste').replaceChildren(el('li', 'muet historique-groupe', 'chargement…'));
   $('historique-ecart').textContent = '';

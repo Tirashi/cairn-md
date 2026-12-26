@@ -18,6 +18,8 @@ import { positionsDesCases, listerTaches, basculerCase } from './taches.js';
 import { ouvrirHistorique, brancherHistorique } from './historique.js';
 import { demander } from './dialogue.js';
 import { slug } from './export.js';
+import { nomNote, nomDossier, depuisRacine, sansDossier } from './noms.js';
+import { ouvrirApparence } from './theme.js';
 import { brancherImport, lancerImport, lancerExport } from './import-dialogue.js';
 
 const DELAI_SAUVEGARDE = 1000;
@@ -121,7 +123,7 @@ function afficherListe() {
     haut.className = 'ln-haut';
     const nom = document.createElement('span');
     nom.className = 'ln-nom';
-    nom.textContent = slug(n.title) + '.md';
+    nom.textContent = nomNote(n.title);
     nom.title = n.title;
     if (etat.reseau.enAttente.has(n.id)) {
       const point = document.createElement('span');
@@ -143,7 +145,7 @@ function afficherListe() {
     // Dossier (s'il diffère du dossier affiché) et tags.
     const dossier = normaliserDossier(n.folder);
     const infos = [];
-    if (dossier && dossier !== etat.filtre.dossier) infos.push(dossier + '/');
+    if (dossier && dossier !== etat.filtre.dossier) infos.push(nomDossier(dossier));
     for (const t of n.tags || []) infos.push('#' + t);
     if (infos.length) {
       const meta = document.createElement('span');
@@ -192,7 +194,7 @@ function option(valeur, texte, choisie) {
 function afficherPanneauFiltres() {
   const f = etat.filtre;
   $('pf-dossier').replaceChildren(option('', 'tous', !f.dossier),
-    ...listerDossiers(etat.notes).map((d) => option(d, '~/' + d, d === f.dossier)));
+    ...listerDossiers(etat.notes).map((d) => option(d, depuisRacine(d), d === f.dossier)));
   $('pf-tags-choisis').replaceChildren(...f.tags.map((t) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -252,7 +254,7 @@ function afficherGraphe(force = false) {
   $('graphe-compte').textContent = pluriel(g.noeuds.length, 'note') + ' · ' + pluriel(g.aretes.length, 'lien');
   // Filtres : tout, chaque dossier de premier niveau, orphelines.
   const racines = [...couleurs.keys()].filter(Boolean);
-  const boutons = [['', 'tout'], ...racines.map((r) => [r, '~/' + r]), ['orphelines', 'orphelines']].map(([valeur, texte]) => {
+  const boutons = [['', 'tout'], ...racines.map((r) => [r, depuisRacine(r)]), ['orphelines', 'orphelines']].map(([valeur, texte]) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = texte;
@@ -265,7 +267,7 @@ function afficherGraphe(force = false) {
     const s = document.createElement('span');
     const pastille = document.createElement('i');
     pastille.style.background = c;
-    s.append(pastille, r ? r + '/' : '~/');
+    s.append(pastille, r ? nomDossier(r) : sansDossier());
     return s;
   }));
   $('graphe-bulle').hidden = true;
@@ -276,7 +278,7 @@ function afficherGraphe(force = false) {
       $('graphe-bulle').hidden = !nd;
       if (!nd) return;
       $('graphe-bulle-titre').textContent = nd.titre;
-      $('graphe-bulle-infos').textContent = (nd.dossier ? nd.dossier + '/ · ' : '~/ · ') + pluriel(nd.degre, 'lien');
+      $('graphe-bulle-infos').textContent = (nd.dossier ? nomDossier(nd.dossier) : sansDossier()) + ' · ' + pluriel(nd.degre, 'lien');
       $('graphe-ouvrir').onclick = () => { location.hash = '#/note/' + nd.id; };
     },
   });
@@ -402,7 +404,7 @@ function preparerImpression() {
   const note = noteCourante();
   const entete = $('impression-entete');
   if (!note) { entete.replaceChildren(); return; }
-  const infos = ['~/' + normaliserDossier(note.folder || ''), (note.tags || []).map((t) => '#' + t).join(' ')]
+  const infos = [depuisRacine(normaliserDossier(note.folder || '')), (note.tags || []).map((t) => '#' + t).join(' ')]
     .filter((x) => x && x !== '~/');
   const ligne = document.createElement('p');
   ligne.className = 'impression-infos';
@@ -437,7 +439,7 @@ function afficherLiensEntrants() {
     const a = document.createElement('a');
     a.href = '#/note/' + n.id;
     const nom = document.createElement('span');
-    nom.textContent = slug(n.title) + '.md';
+    nom.textContent = nomNote(n.title);
     const ctx = document.createElement('span');
     ctx.className = 'muet';
     ctx.textContent = ' « ' + (contexte.length > 90 ? contexte.slice(0, 89) + '…' : contexte) + ' »';
@@ -597,7 +599,7 @@ async function mettreAJourLiens() {
 
 async function renommerDossier(ancien) {
   const saisi = await demander({
-    commande: '$ mv', nom: ancien + '/',
+    commande: '$ mv', nom: nomDossier(ancien),
     texte: 'Nouveau chemin du dossier. Ses sous-dossiers suivent.',
     champ: 'nouveau chemin', valeur: ancien, ok: 'renommer',
   });
@@ -726,7 +728,7 @@ async function creerDepuisLien(titre) {
   const existante = parTitre(titre);
   if (existante) { location.hash = '#/note/' + existante.id; return; }
   const ok = await demander({
-    commande: '$ touch', nom: slug(titre) + '.md',
+    commande: '$ touch', nom: nomNote(titre),
     texte: '« ' + titre + ' » n\'existe pas encore. Créer la note ?', ok: 'créer',
   });
   if (!ok) return;
@@ -750,7 +752,7 @@ async function demanderSuppression() {
   const note = noteCourante();
   if (!note) return;
   const ok = await demander({
-    commande: '$ rm', nom: slug(note.title) + '.md',
+    commande: '$ rm', nom: nomNote(note.title),
     texte: 'Supprimer définitivement cette note et son historique ? Penser à exporter avant en cas de doute.',
     ok: 'supprimer', danger: true,
   });
@@ -869,6 +871,7 @@ function brancherMenu() {
     if (action === 'historique') ouvrirLog();
     if (action === 'import') $('import-fichier').click();
     if (action === 'import-dossier') $('import-dossier').click();
+    if (action === 'apparence') ouvrirApparence();
     if (action === 'theme') document.querySelector('.barre-haut [data-action="theme"]').click();
     if (action === 'logout') $('bouton-deconnexion').click();
   });
@@ -1027,8 +1030,22 @@ function brancher() {
   brancherCopie($('note-apercu'));
   // En split, l'aperçu suit le défilement de l'éditeur (et l'inverse).
   brancherDefilement(() => modeEffectif() === 'split');
-  // Changer de thème redessine les diagrammes aux bonnes couleurs.
-  document.addEventListener('cairn-theme', () => { if (etat.courante) majApercu(); });
+  // Changer de style ou de luminosité : noms affichés, diagrammes et graphe aux bonnes couleurs.
+  document.addEventListener('cairn-theme', () => {
+    rafraichir();
+    if (etat.courante) { majEditeur(); majApercu(); afficherLiensEntrants(); }
+  });
+  // Style « page nue » : les dossiers sont dans un volet ouvert par ☰.
+  const volet = (ouvert) => {
+    $('ecran-appli').classList.toggle('volet-ouvert', ouvert);
+    $('bouton-dossiers').setAttribute('aria-expanded', String(ouvert));
+  };
+  $('bouton-dossiers').addEventListener('click', () => volet(!$('ecran-appli').classList.contains('volet-ouvert')));
+  document.addEventListener('click', (e) => {
+    const dehors = !e.target.closest('#col-dossiers, #bouton-dossiers, dialog');
+    if (e.target.isConnected && (dehors || e.target.closest('#col-dossiers .ligne-nav, #col-dossiers .puce-tag'))) volet(false);
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) volet(false); });
   // Cocher une case de l'aperçu : « - [ ] » ↔ « - [x] » dans le Markdown, enregistré aussitôt.
   $('note-apercu').addEventListener('change', (e) => {
     const c = e.target.closest('input[data-tache]');

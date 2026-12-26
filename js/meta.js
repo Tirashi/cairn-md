@@ -1,4 +1,5 @@
 // Dossier (chemin éditable) et tags de la note ouverte — direction A de la maquette.
+import { nomDossier, sansDossier } from './noms.js';
 import { normaliserDossier, normaliserTag, plier } from './arbre.js';
 import { creerSuggestions } from './suggestions.js';
 
@@ -52,9 +53,9 @@ function brancherDossier() {
     const liste = existants
       .filter((d) => !q || plier(d).includes(q))
       .slice(0, 6)
-      .map((d) => ({ valeur: d, texte: d + '/' }));
-    if (!saisi) liste.unshift({ valeur: '', texte: '~/', note: 'racine' });
-    else if (!existants.some((d) => plier(d) === q)) liste.push({ valeur: saisi, texte: '+ nouveau dossier « ' + saisi + '/ »' });
+      .map((d) => ({ valeur: d, texte: nomDossier(d) }));
+    if (!saisi) liste.unshift({ valeur: '', texte: sansDossier(), note: 'racine' });
+    else if (!existants.some((d) => plier(d) === q)) liste.push({ valeur: saisi, texte: '+ nouveau dossier « ' + nomDossier(saisi) + ' »' });
     sugg.afficher(liste, { premiereActive: false });
   };
 

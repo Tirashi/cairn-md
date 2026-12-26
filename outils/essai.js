@@ -526,6 +526,88 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
     }
 
+    console.log('Apparence : styles Papier et Page nue');
+    {
+      const sw = fs.readFileSync(path.join(RACINE, 'sw.js'), 'utf8');
+      verifier(sw.includes("'css/sobre.css'"), 'sw.js : css/sobre.css dans la coquille');
+      const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true });
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(base + '/');
+      await page.fill('#connexion-email', 'essai@cairn.local');
+      await page.fill('#connexion-mdp', 'secret');
+      await page.click('#connexion-bouton');
+      await page.waitForSelector('#ecran-appli:not([hidden])');
+      await page.evaluate(async () => {
+        const m = await import('/js/notes.js');
+        const long = Array.from({ length: 70 }, (_, i) => (i % 9 ? 'Ligne ' + i + ' assez longue pour passer à la ligne dans un panneau étroit de l\'éditeur, avec **gras** et [[Potager]].' : '')).join('\n');
+        await m.creerNote({ title: 'Potager', content: long, folder: 'Maison/Jardin', tags: ['vert'] });
+        await m.creerNote({ title: 'Été', content: 'court', folder: 'Maison', tags: [] });
+      });
+      await page.reload();
+      await page.waitForSelector('.liste-notes a');
+      const nom = () => page.textContent('.liste-notes a:last-child .ln-nom');
+      const noms = async () => (await page.locator('.ln-nom').allTextContents()).sort().join(',');
+      verifier((await page.getAttribute('html', 'data-style')) === 'terminal' && (await noms()).includes('potager.md') && Boolean(await nom()), 'Terminal par défaut (potager.md)');
+      verifier(!(await page.locator('.t-sobre:visible').count()) && !(await page.isVisible('#bouton-dossiers')), 'Terminal : aucun élément des styles sobres');
+      const choisir = async (style) => {
+        await page.click('#bouton-menu');
+        await page.click('#menu-principal [data-menu="apparence"]');
+        await page.click('[data-style-choix="' + style + '"]');
+        await page.click('#apparence-fermer');
+      };
+      // Les deux couches de l'éditeur doivent garder les mêmes mesures et la même hauteur de texte.
+      const aligne = () => page.evaluate(() => {
+        const [f, s] = [document.getElementById('editeur-fond'), document.getElementById('note-contenu')];
+        const props = ['fontFamily', 'fontSize', 'lineHeight', 'paddingLeft', 'paddingRight', 'paddingTop', 'width'];
+        const [a, b] = [getComputedStyle(f), getComputedStyle(s)];
+        return props.every((p) => a[p] === b[p]) && Math.abs(f.scrollHeight - s.scrollHeight) <= 2 && a.fontFamily.includes('JetBrains Mono') && f.scrollHeight > 800;
+      });
+      for (const style of ['papier', 'page']) {
+        await choisir(style);
+        verifier((await page.getAttribute('html', 'data-style')) === style && (await noms()) === 'Potager,Été', style + ' : vrais titres dans la liste');
+        verifier(!(await page.locator('.t-term:visible').count()), style + ' : décor du terminal retiré');
+        await page.click('.ln-nom[title="Potager"]');
+        for (const [mode, largeur, hauteur] of [['edit', 1280, 800], ['split', 1280, 800], ['split', 900, 800], ['edit', 390, 844]]) {
+          await page.setViewportSize({ width: largeur, height: hauteur });
+          await page.evaluate((m) => document.querySelector('.bascule [data-mode="' + m + '"]').click(), mode);
+          await page.waitForTimeout(80);
+          verifier(await aligne(), style + ' : curseur et texte alignés (' + mode + ', ' + largeur + ' px)');
+          const deborde = await page.evaluate(() => {
+            const r = (s) => document.querySelector(s).getBoundingClientRect();
+            return document.documentElement.scrollWidth > innerWidth || r('#note-titre').bottom > r('.meta-note').top + 1 || r('.meta-note').bottom > r('.panneaux').top + 1;
+          });
+          verifier(!deborde, style + ' : titre, dossier et texte sans chevauchement (' + largeur + ' px)');
+        }
+        await page.click('#note .bouton-retour');
+        // Téléphone : la loupe s'ouvre en champ de recherche.
+        await page.click('.recherche .icone');
+        await page.fill('#recherche', 'court');
+        verifier((await noms()) === 'Été' && (await page.locator('#recherche').boundingBox()).width > 150, style + ', téléphone : loupe et recherche');
+        await page.fill('#recherche', '');
+        await page.setViewportSize({ width: 1280, height: 800 });
+        const plus = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return r('#bouton-nouvelle').right <= r('.col-liste').right; });
+        verifier(plus, style + ' : « + » au-dessus de la liste');
+      }
+      // Page nue : dossiers dans un volet.
+      verifier(!(await page.isVisible('#col-dossiers')), 'page : dossiers rangés');
+      await page.click('#bouton-dossiers');
+      verifier(await page.isVisible('#col-dossiers') && (await page.textContent('#arbre')).includes('Toutes les notes'), 'page : ☰ ouvre les dossiers');
+      await page.click('#arbre .ligne-nav:has-text("Jardin")');
+      verifier(!(await page.isVisible('#col-dossiers')) && (await noms()) === 'Potager' && (await page.textContent('#filtre-actif')) === 'Maison / Jardin', 'page : dossier choisi, volet refermé');
+      await page.click('#bouton-menu');
+      await page.click('#menu-principal [data-menu="apparence"]');
+      await page.click('[data-lumiere="light"]');
+      await page.click('#apparence-fermer');
+      await page.reload();
+      await page.waitForSelector('.liste-notes a');
+      verifier((await page.getAttribute('html', 'data-style')) === 'page' && (await page.getAttribute('html', 'data-theme')) === 'light'
+        && (await page.getAttribute('meta[name="theme-color"]', 'content')) === '#fbfbf9', 'style et luminosité retenus après rechargement');
+      await choisir('terminal');
+      verifier((await noms()).includes('potager.md') && !(await page.locator('.t-sobre:visible').count()), 'retour au Terminal');
+      verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
+      await page.context().close();
+    }
+
     console.log('Code coloré et mermaid');
     {
       const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true });

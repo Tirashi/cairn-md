@@ -1,5 +1,6 @@
 // Palette « lier une note » (direction A de la maquette) : fenêtre avec recherche,
 // filtres partout / même dossier / récentes, et lien vers une nouvelle note.
+import { nomDossier, sansDossier } from './noms.js';
 import { plier, normaliserDossier } from './arbre.js';
 import { creerSuggestions } from './suggestions.js';
 
@@ -114,9 +115,9 @@ function rendu(o) {
   bas.className = 'pal-bas';
   const dossier = normaliserDossier(note.folder);
   if (type === 'contenu') {
-    bas.append(document.createTextNode((dossier ? dossier + '/ · ' : '') + 'contenu : '), ...surligner(extrait, jetons));
+    bas.append(document.createTextNode((dossier ? nomDossier(dossier) + ' · ' : '') + 'contenu : '), ...surligner(extrait, jetons));
   } else {
-    bas.textContent = (dossier ? dossier + '/' : '~/') + (note.tags?.length ? ' · #' + note.tags.join(' #') : '');
+    bas.textContent = (dossier ? nomDossier(dossier) : sansDossier()) + (note.tags?.length ? ' · #' + note.tags.join(' #') : '');
   }
   return [haut, bas];
 }

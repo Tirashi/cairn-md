@@ -1,4 +1,7 @@
 // Boîte de dialogue unique (<dialog id="dialogue">) : confirmation ou saisie.
+import { estSobre } from './noms.js';
+
+const SOBRE = { '$ mv': 'Renommer', '$ touch': 'Créer', '$ rm': 'Supprimer', '$ logout': 'Se déconnecter' };
 const $ = (id) => document.getElementById(id);
 
 /**
@@ -8,7 +11,7 @@ const $ = (id) => document.getElementById(id);
  */
 export function demander({ commande = '$', nom = '', texte = '', ok = 'ok', danger = false, champ = null, valeur = '' }) {
   const dlg = $('dialogue');
-  $('dialogue-commande').textContent = commande;
+  $('dialogue-commande').textContent = estSobre() ? SOBRE[commande] || '' : commande;
   $('dialogue-nom').textContent = nom;
   $('dialogue-texte').textContent = texte;
   const bouton = $('dialogue-ok');

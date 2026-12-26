@@ -92,7 +92,7 @@ function variable(nom) {
 /** Thème mermaid tiré des couleurs de Cairn (sombre ou clair). */
 function preparerMermaid() {
   const sombre = document.documentElement.getAttribute('data-theme') !== 'light';
-  const theme = sombre ? 'sombre' : 'clair';
+  const theme = (document.documentElement.getAttribute('data-style') || 'terminal') + (sombre ? '-sombre' : '-clair');
   if (theme === themeMermaid) return theme;
   themeMermaid = theme;
   const pierre = sombre ? '#5b5f66' : '#9aa0a8';
@@ -102,10 +102,10 @@ function preparerMermaid() {
     htmlLabels: false,
     flowchart: { htmlLabels: false, curve: 'basis' },
     theme: 'base',
-    fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+    fontFamily: variable('--police'),
     themeVariables: {
       darkMode: sombre,
-      fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+      fontFamily: variable('--police'),
       fontSize: '13px',
       background: variable('--bg'),
       primaryColor: variable('--surface'),

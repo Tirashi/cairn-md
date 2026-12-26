@@ -1,5 +1,6 @@
 // Colonne des dossiers et tags (ordinateur), fil d'Ariane et puces (téléphone), en-tête des filtres.
 import { construireArbre, lignesArbre, compterTags } from './arbre.js';
+import { estSobre, nomDossier, nomRacine } from './noms.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -20,7 +21,7 @@ function boutonFiltre(contenu, actif, action, classe = 'ligne-nav') {
 }
 
 function boutonRenommer(chemin, surRenommer) {
-  const mv = element('button', 'bouton-mv', 'mv');
+  const mv = element('button', 'bouton-mv', estSobre() ? 'renommer' : 'mv');
   mv.type = 'button';
   mv.setAttribute('aria-label', 'Renommer le dossier ' + chemin);
   mv.addEventListener('click', (e) => { e.stopPropagation(); surRenommer(chemin); });
@@ -48,13 +49,14 @@ export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
   const ul = $('arbre');
   ul.replaceChildren();
   const liRacine = element('li');
-  liRacine.append(boutonFiltre([element('span', 'nav-nom', '~/'), element('span', 'nav-compte', String(arbre.total))],
+  liRacine.append(boutonFiltre([element('span', 'nav-nom', nomRacine()), element('span', 'nav-compte', String(arbre.total))],
     filtre.dossier === '', () => surFiltre({ dossier: '' })));
   ul.append(liRacine);
   const replies = lireReplies();
   for (const l of lignesArbre(arbre, replies)) {
     const li = element('li', 'ligne-arbre');
     const actif = filtre.dossier === l.chemin;
+    li.style.setProperty('--niveau', l.chemin.split('/').length - 1);   // retrait des styles sobres
     li.append(element('span', 'nav-prefixe', l.prefixe));
     if (l.aEnfants) {
       const pli = element('button', 'bouton-replier', l.replie ? '▸' : '▾');
@@ -71,7 +73,7 @@ export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
       li.append(element('span', 'pli-vide'));
     }
     li.append(boutonFiltre([
-      element('span', 'nav-nom', l.nom + '/'),
+      element('span', 'nav-nom', nomDossier(l.nom)),
       element('span', 'nav-compte', String(l.total)),
     ], actif, () => surFiltre({ dossier: l.chemin })));
     if (actif) li.append(boutonRenommer(l.chemin, surRenommer));
@@ -93,10 +95,10 @@ export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
   const ariane = $('ariane');
   ariane.replaceChildren();
   const parts = filtre.dossier ? filtre.dossier.split('/') : [];
-  ariane.append(boutonFiltre([element('span', '', '~/')], parts.length === 0, () => surFiltre({ dossier: '' }), 'miette'));
+  ariane.append(boutonFiltre([element('span', '', nomRacine())], parts.length === 0, () => surFiltre({ dossier: '' }), 'miette'));
   parts.forEach((p, i) => {
     const chemin = parts.slice(0, i + 1).join('/');
-    ariane.append(boutonFiltre([element('span', '', p + '/')], i === parts.length - 1, () => surFiltre({ dossier: chemin }), 'miette'));
+    ariane.append(boutonFiltre([element('span', '', nomDossier(p))], i === parts.length - 1, () => surFiltre({ dossier: chemin }), 'miette'));
   });
   if (parts.length) ariane.append(boutonRenommer(filtre.dossier, surRenommer));
 
@@ -108,7 +110,7 @@ export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
     const li = element('li');
     li.append(boutonFiltre([
       element('span', 'nav-prefixe', i === noeud.enfants.length - 1 ? '└─ ' : '├─ '),
-      element('span', 'nav-nom', e.nom + '/'),
+      element('span', 'nav-nom', nomDossier(e.nom)),
       element('span', 'nav-compte', String(e.total)),
     ], false, () => surFiltre({ dossier: e.chemin })));
     sous.append(li);
@@ -124,7 +126,7 @@ export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
   }
 
   // ---------- En-tête de la liste ----------
-  const morceaux = ['~/' + (filtre.dossier ? filtre.dossier + '/' : '')];
+  const morceaux = [estSobre() ? (filtre.dossier ? nomDossier(filtre.dossier) : nomRacine()) : '~/' + (filtre.dossier ? filtre.dossier + '/' : '')];
   for (const t of filtre.tags) morceaux.push('#' + t);
   if (filtre.recherche.trim()) morceaux.push((filtre.exact ? '« ' : '') + filtre.recherche.trim() + (filtre.exact ? ' »' : '') + (filtre.titreSeul ? ' (titre)' : ''));
   if (filtre.periode) morceaux.push(filtre.periode === 'semaine' ? '7 derniers jours' : '30 derniers jours');

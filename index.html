@@ -7,15 +7,34 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#121212">
   <script>
-    // Thème appliqué avant le rendu pour éviter le flash blanc.
+    // Style et luminosité appliqués avant le rendu pour éviter un flash.
+    // Une couleur de barre par style et par luminosité ; les polices ne sont chargées que si le style sert.
+    window.CAIRN_STYLES = {
+      terminal: { dark: '#121212', light: '#f6f6f4' },
+      papier: { dark: '#1d1c1a', light: '#e9e4da', police: 'Inter:wght@400;500;600;700' },
+      page: { dark: '#161616', light: '#fbfbf9', police: 'Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400' }
+    };
+    window.cairnPolice = function (style) {
+      var police = window.CAIRN_STYLES[style].police;
+      if (!police || document.getElementById('police-' + style)) return;
+      var lien = document.createElement('link');
+      lien.id = 'police-' + style;
+      lien.rel = 'stylesheet';
+      lien.href = 'https://fonts.googleapis.com/css2?family=' + police + '&display=swap';
+      document.head.appendChild(lien);
+    };
     (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('cairn-theme'); } catch (e) {}
+      var theme = null, style = null, racine = document.documentElement;
+      try { theme = localStorage.getItem('cairn-theme'); style = localStorage.getItem('cairn-style'); } catch (e) {}
       if (theme !== 'light' && theme !== 'dark') {
         theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
-      document.documentElement.setAttribute('data-theme', theme);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f6f4' : '#121212');
+      if (style !== 'papier' && style !== 'page') style = 'terminal';
+      racine.setAttribute('data-theme', theme);
+      racine.setAttribute('data-style', style);
+      if (style !== 'terminal') racine.classList.add('sobre');
+      window.cairnPolice(style);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', window.CAIRN_STYLES[style][theme]);
     })();
   </script>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icone-papier-onglet.png">
@@ -29,9 +48,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sobre.css" media="screen">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+
+  <!-- Icônes des styles sobres (dessinées pour Cairn) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-jour" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
+    <symbol id="i-points" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-retour" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></symbol>
+    <symbol id="i-lien" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+    <symbol id="i-historique" viewBox="0 0 24 24"><path d="M4.500 9A8 8 0 1 1 4 12.500M4 4.500V9h4.500M12 8v4.500l3 1.800"/></symbol>
+    <symbol id="i-corbeille" viewBox="0 0 24 24"><path d="M5 7h14M10 4h4M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500"/></symbol>
+  </svg>
 
   <!-- Chargement : rien n'est affiché tant que la session n'est pas connue -->
   <div id="ecran-chargement" class="ecran ecran-centre">
@@ -41,7 +75,7 @@
   <!-- Configuration manquante -->
   <div id="ecran-config" class="ecran ecran-centre" hidden>
     <section class="carte">
-      <h1 class="marque"><img src="assets/logo.svg" alt="" width="32" height="32"><span>cairn<span class="accent">_</span></span></h1>
+      <h1 class="marque"><img src="assets/logo.svg" alt="" width="32" height="32"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></h1>
       <p><span class="erreur">!</span> Configuration manquante.</p>
       <p class="muet">Renseigner l'URL du projet Supabase et la clé <code>anon</code> dans <code>js/config.js</code>.</p>
     </section>
@@ -50,13 +84,13 @@
   <!-- Connexion -->
   <div id="ecran-connexion" class="ecran ecran-centre" hidden>
     <form id="form-connexion" class="carte" novalidate>
-      <h1 class="marque"><img src="assets/logo.svg" alt="" width="40" height="40"><span>cairn<span class="accent">_</span></span></h1>
-      <p class="muet">$ cairn login</p>
+      <h1 class="marque"><img src="assets/logo.svg" alt="" width="40" height="40"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></h1>
+      <p class="muet t-term">$ cairn login</p>
 
       <label class="champ">
         <span class="champ-etiquette">email</span>
         <span class="invite">
-          <span class="accent" aria-hidden="true">&gt;</span>
+          <span class="accent t-term" aria-hidden="true">&gt;</span>
           <input id="connexion-email" name="email" type="email" autocomplete="username" inputmode="email" required>
         </span>
       </label>
@@ -64,7 +98,7 @@
       <label class="champ">
         <span class="champ-etiquette">mot de passe</span>
         <span class="invite">
-          <span class="accent" aria-hidden="true">&gt;</span>
+          <span class="accent t-term" aria-hidden="true">&gt;</span>
           <input id="connexion-mdp" name="password" type="password" autocomplete="current-password" required>
         </span>
       </label>
@@ -79,12 +113,13 @@
   <!-- Application -->
   <div id="ecran-appli" class="ecran appli" data-vue="liste" hidden>
     <header class="barre-haut">
-      <span class="marque marque-petite"><img src="assets/logo.svg" alt="" width="26" height="26"><span>cairn<span class="accent">_</span></span></span>
+      <button type="button" class="bouton-discret" id="bouton-dossiers" aria-label="Dossiers et tags" title="Dossiers et tags" aria-expanded="false" aria-controls="col-dossiers"><svg class="t-sobre icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <span class="marque marque-petite"><img src="assets/logo.svg" alt="" width="26" height="26"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></span>
       <label class="invite recherche">
-        <span class="accent" aria-hidden="true">&gt;</span>
+        <span class="accent t-term" aria-hidden="true">&gt;</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-loupe"/></svg>
         <input id="recherche" type="search" placeholder="grep notes…" aria-label="Rechercher dans les titres et le contenu" autocomplete="off" spellcheck="false">
         <kbd>Ctrl K</kbd>
-        <button type="button" id="bouton-filtres" class="bouton-filtres" aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-filtres" aria-label="Filtres de recherche" title="Filtres de recherche">⚲</button>
+        <button type="button" id="bouton-filtres" class="bouton-filtres" aria-haspopup="dialog" aria-expanded="false" aria-controls="panneau-filtres" aria-label="Filtres de recherche" title="Filtres de recherche"><span class="t-term">⚲</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-reglages"/></svg></button>
       </label>
       <div id="panneau-filtres" class="panneau-filtres" role="dialog" aria-label="Filtres de recherche" hidden>
         <div class="pf-ligne"><span class="pf-nom">dossier</span><select id="pf-dossier" aria-label="Dossier"></select></div>
@@ -96,7 +131,7 @@
       </div>
       <span class="espace"></span>
       <div class="menu-zone zone-jour">
-        <button type="button" class="bouton-discret bouton-petit bouton-jour" id="bouton-jour" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-jour" aria-label="Note du jour" title="Note du jour (journal/)">◷<span class="mode-large"> aujourd'hui</span></button>
+        <button type="button" class="bouton-discret bouton-petit bouton-jour" id="bouton-jour" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-jour" aria-label="Note du jour" title="Note du jour (journal/)"><span class="t-term">◷<span class="mode-large"> aujourd'hui</span></span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-jour"/></svg></button>
         <div id="menu-jour" class="menu menu-jour" role="menu" aria-label="Note de quel jour ?" hidden>
           <button type="button" role="menuitem" data-decalage="0">aujourd'hui <span class="muet"></span></button>
           <button type="button" role="menuitem" data-decalage="1">demain <span class="muet"></span></button>
@@ -106,22 +141,23 @@
           </label>
         </div>
       </div>
-      <button type="button" class="bouton-principal bouton-petit" id="bouton-nouvelle">+ nouvelle</button>
+      <button type="button" class="bouton-principal bouton-petit" id="bouton-nouvelle" aria-label="Nouvelle note" title="Nouvelle note"><span class="t-term">+ nouvelle</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-plus"/></svg></button>
       <button type="button" class="bouton-discret" data-action="theme" aria-label="Changer de thème">☾</button>
       <button type="button" class="bouton-discret" id="bouton-deconnexion">logout</button>
       <div class="menu-zone">
-        <button type="button" class="bouton-discret" id="bouton-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Plus d'actions : export, import">⋯</button>
+        <button type="button" class="bouton-discret" id="bouton-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Plus d'actions : export, import"><span class="t-term">⋯</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-points"/></svg></button>
         <div id="menu-principal" class="menu" role="menu" aria-label="Actions" hidden>
-          <button type="button" role="menuitem" data-menu="installer" id="menu-installer" class="accent" hidden>⤓ installer Cairn</button>
-          <button type="button" role="menuitem" data-menu="imprimer" id="menu-imprimer" hidden>⎙ imprimer / PDF</button>
-          <button type="button" role="menuitem" data-menu="graphe">⊛ graphe</button>
-          <button type="button" role="menuitem" data-menu="taches">☐ tâches ouvertes <span id="menu-taches-compte" class="muet"></span></button>
-          <button type="button" role="menuitem" data-menu="export">$ export <span class="muet">.zip</span></button>
-          <button type="button" role="menuitem" data-menu="import">$ import <span class="muet">.zip ou .md</span></button>
-          <button type="button" role="menuitem" data-menu="import-dossier">$ import <span class="muet">dossier</span></button>
-          <button type="button" role="menuitem" data-menu="historique" class="menu-mobile menu-note">$ log <span class="muet">historique de la note</span></button>
-          <button type="button" role="menuitem" data-menu="theme" class="menu-mobile">thème clair / sombre</button>
-          <button type="button" role="menuitem" data-menu="logout" class="menu-mobile">logout</button>
+          <button type="button" role="menuitem" data-menu="installer" id="menu-installer" class="accent" hidden><span class="t-term">⤓ installer Cairn</span><span class="t-sobre">Installer Cairn</span></button>
+          <button type="button" role="menuitem" data-menu="imprimer" id="menu-imprimer" hidden><span class="t-term">⎙ imprimer / PDF</span><span class="t-sobre">Imprimer / PDF</span></button>
+          <button type="button" role="menuitem" data-menu="graphe"><span class="t-term">⊛ graphe</span><span class="t-sobre">Graphe</span></button>
+          <button type="button" role="menuitem" data-menu="taches"><span class="t-term">☐ tâches ouvertes</span><span class="t-sobre">Tâches ouvertes</span> <span id="menu-taches-compte" class="muet"></span></button>
+          <button type="button" role="menuitem" data-menu="export"><span class="t-term">$ export</span><span class="t-sobre">Exporter</span> <span class="muet">.zip</span></button>
+          <button type="button" role="menuitem" data-menu="import"><span class="t-term">$ import</span><span class="t-sobre">Importer</span> <span class="muet">.zip ou .md</span></button>
+          <button type="button" role="menuitem" data-menu="import-dossier"><span class="t-term">$ import</span><span class="t-sobre">Importer un</span> <span class="muet">dossier</span></button>
+          <button type="button" role="menuitem" data-menu="historique" class="menu-mobile menu-note"><span class="t-term">$ log <span class="muet">historique de la note</span></span><span class="t-sobre">Historique de la note</span></button>
+          <button type="button" role="menuitem" data-menu="apparence"><span class="t-term">◐ apparence <span class="muet">style, clair / sombre</span></span><span class="t-sobre">Apparence</span></button>
+          <button type="button" role="menuitem" data-menu="theme" class="menu-mobile"><span class="t-term">thème clair / sombre</span><span class="t-sobre">Clair / sombre</span></button>
+          <button type="button" role="menuitem" data-menu="logout" class="menu-mobile"><span class="t-term">logout</span><span class="t-sobre">Se déconnecter</span></button>
         </div>
       </div>
       <input type="file" id="import-fichier" accept=".zip,.md,.markdown,application/zip,text/markdown" multiple hidden>
@@ -129,7 +165,7 @@
     </header>
 
     <div class="colonnes">
-      <nav class="col-dossiers" aria-label="Dossiers et tags">
+      <nav class="col-dossiers" id="col-dossiers" aria-label="Dossiers et tags">
         <p class="titre-section">DOSSIERS</p>
         <ul id="arbre" class="arbre"></ul>
         <p class="titre-section">TAGS</p>
@@ -153,25 +189,25 @@
       </section>
 
       <main class="col-note" id="col-note">
-        <p id="note-vide" class="muet vide">// choisir une note, ou « + nouvelle »</p>
+        <p id="note-vide" class="muet vide"><span class="t-term">// choisir une note, ou « + nouvelle »</span><span class="t-sobre">Choisissez une note, ou créez-en une avec +.</span></p>
 
         <!-- Tâches ouvertes de toutes les notes (page à part, direction B) -->
         <section id="vue-taches" class="vue-taches" aria-labelledby="taches-titre" hidden>
           <div class="entete-note">
-            <a href="#/" class="bouton-retour bouton-retour-taches" aria-label="Retour à la liste">←</a>
-            <h2 id="taches-titre" class="titre-taches">☐ tâches ouvertes</h2>
+            <a href="#/" class="bouton-retour bouton-retour-taches" aria-label="Retour à la liste"><span class="t-term">←</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-retour"/></svg></a>
+            <h2 id="taches-titre" class="titre-taches"><span class="t-term">☐ tâches ouvertes</span><span class="t-sobre">Tâches ouvertes</span></h2>
             <span id="taches-compte" class="muet"></span>
           </div>
           <p id="taches-message" class="message message-note" role="alert"></p>
           <ul id="taches-liste" class="taches-liste" aria-label="Tâches ouvertes"></ul>
-          <p id="taches-vide" class="muet vide" hidden>// aucune tâche ouverte : tout est coché</p>
+          <p id="taches-vide" class="muet vide" hidden><span class="t-term">// aucune tâche ouverte : tout est coché</span><span class="t-sobre">Aucune tâche ouverte : tout est coché.</span></p>
         </section>
 
         <!-- Graphe des notes (page à part, direction A) -->
         <section id="vue-graphe" class="vue-graphe" aria-labelledby="graphe-titre" hidden>
           <div class="entete-note">
-            <a href="#/" class="bouton-retour bouton-retour-taches" aria-label="Retour à la liste">←</a>
-            <h2 id="graphe-titre" class="titre-taches">⊛ graphe</h2>
+            <a href="#/" class="bouton-retour bouton-retour-taches" aria-label="Retour à la liste"><span class="t-term">←</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-retour"/></svg></a>
+            <h2 id="graphe-titre" class="titre-taches"><span class="t-term">⊛ graphe</span><span class="t-sobre">Graphe</span></h2>
             <span id="graphe-compte" class="muet"></span>
           </div>
           <div id="graphe-filtres" class="graphe-filtres" role="group" aria-label="Notes affichées"></div>
@@ -182,32 +218,32 @@
               <span id="graphe-bulle-infos" class="muet"></span>
               <button type="button" id="graphe-ouvrir" class="bouton-lien accent">ouvrir →</button>
             </div>
-            <p id="graphe-vide" class="muet vide" hidden>// aucune note à afficher</p>
+            <p id="graphe-vide" class="muet vide" hidden><span class="t-term">// aucune note à afficher</span><span class="t-sobre">Aucune note à afficher.</span></p>
           </div>
           <div id="graphe-legende" class="graphe-legende"></div>
         </section>
 
         <div id="note" class="note" hidden>
           <div class="entete-note">
-            <a href="#/" class="bouton-retour" aria-label="Retour à la liste">←</a>
+            <a href="#/" class="bouton-retour" aria-label="Retour à la liste"><span class="t-term">←</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-retour"/></svg></a>
             <label class="titre-note">
               <input id="note-titre" type="text" aria-label="Titre de la note" spellcheck="false" autocomplete="off">
             </label>
             <div class="bascule" role="group" aria-label="Affichage">
-              <button type="button" data-mode="edit" aria-pressed="false">edit</button>
-              <button type="button" data-mode="split" aria-pressed="false" class="mode-large">split</button>
-              <button type="button" data-mode="view" aria-pressed="false">view</button>
+              <button type="button" data-mode="edit" aria-pressed="false"><span class="t-term">edit</span><span class="t-sobre">Écrire</span></button>
+              <button type="button" data-mode="split" aria-pressed="false" class="mode-large"><span class="t-term">split</span><span class="t-sobre">Côte à côte</span></button>
+              <button type="button" data-mode="view" aria-pressed="false"><span class="t-term">view</span><span class="t-sobre">Lire</span></button>
             </div>
-            <button type="button" class="bouton-discret bouton-icone bouton-lier" id="bouton-lier" aria-label="Lier une note (Ctrl+Maj+L)" title="Lier une note (Ctrl+Maj+L)">[[ ]]</button>
-            <button type="button" class="bouton-discret bouton-icone bouton-historique" id="bouton-historique" aria-label="Historique des versions" title="Historique des versions">log</button>
-            <button type="button" class="bouton-discret bouton-icone" id="bouton-supprimer" aria-label="Supprimer la note">rm</button>
+            <button type="button" class="bouton-discret bouton-icone bouton-lier" id="bouton-lier" aria-label="Lier une note (Ctrl+Maj+L)" title="Lier une note (Ctrl+Maj+L)"><span class="t-term">[[ ]]</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-lien"/></svg></button>
+            <button type="button" class="bouton-discret bouton-icone bouton-historique" id="bouton-historique" aria-label="Historique des versions" title="Historique des versions"><span class="t-term">log</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-historique"/></svg></button>
+            <button type="button" class="bouton-discret bouton-icone" id="bouton-supprimer" aria-label="Supprimer la note" title="Supprimer la note"><span class="t-term">rm</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-corbeille"/></svg></button>
           </div>
 
           <!-- Dossier (chemin éditable) et tags : direction A de la maquette -->
           <div class="meta-note">
             <div class="champ-dossier">
               <label class="invite invite-dossier">
-                <span class="muet" aria-hidden="true">~/</span>
+                <span class="muet t-term" aria-hidden="true">~/</span>
                 <input id="note-dossier" type="text" aria-label="Dossier de la note (ex. travail/projets)" placeholder="(racine)"
                        autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions-dossiers">
                 <span class="muet nom-fichier" id="note-fichier"></span>
@@ -276,7 +312,7 @@
   <dialog id="dialogue-import" class="dialogue dialogue-import" aria-labelledby="import-titre">
     <!-- Récapitulatif -->
     <div id="import-resume" class="dialogue-contenu">
-      <p id="import-titre"><span class="accent">$ cairn import</span> <span id="import-nom"></span></p>
+      <p id="import-titre"><span class="accent"><span class="t-term">$ cairn import</span><span class="t-sobre">Importer</span></span> <span id="import-nom"></span></p>
       <p id="import-lus" class="muet"></p>
       <div class="compteurs">
         <div class="compteur"><span id="import-n-nouvelles" class="compteur-nombre ok">0</span><span class="muet">nouvelles</span></div>
@@ -310,7 +346,7 @@
     </div>
     <!-- Lecture, import en cours, résultat -->
     <div id="import-travail" class="dialogue-contenu" hidden>
-      <p><span class="accent">$ cairn import</span></p>
+      <p><span class="accent"><span class="t-term">$ cairn import</span><span class="t-sobre">Importer</span></span></p>
       <pre id="import-progression" class="import-progression" role="status" aria-live="polite"></pre>
       <div class="dialogue-boutons">
         <button type="button" id="import-fermer" class="bouton-principal" hidden>fermer</button>
@@ -320,7 +356,7 @@
 
   <dialog id="dialogue-sync" class="dialogue dialogue-import" aria-labelledby="sync-nom">
     <div class="dialogue-contenu">
-      <p><span class="erreur">$ cairn sync</span> · <span id="sync-titre"></span></p>
+      <p><span class="erreur"><span class="t-term">$ cairn sync</span><span class="t-sobre">Synchronisation</span></span> · <span id="sync-titre"></span></p>
       <p id="sync-nom" class="conflit-nom"></p>
       <p class="muet">Modifiée sur cet appareil et, entre-temps, sur un autre. Rien n'est écrasé sans votre choix.</p>
       <div id="sync-versions" class="versions"></div>
@@ -332,7 +368,7 @@
 
   <dialog id="dialogue-historique" class="dialogue dialogue-import" aria-labelledby="historique-titre">
     <div class="dialogue-contenu">
-      <p id="historique-titre"><span class="accent">$ cairn log</span> <span id="historique-nom"></span> <span id="historique-compte" class="muet"></span></p>
+      <p id="historique-titre"><span class="accent"><span class="t-term">$ cairn log</span><span class="t-sobre">Historique</span></span> <span id="historique-nom"></span> <span id="historique-compte" class="muet"></span></p>
       <ul id="historique-liste" class="historique-liste" aria-label="Versions"></ul>
       <p id="historique-ecart" class="historique-ecart muet"></p>
       <pre id="historique-diff" class="version-texte historique-diff"></pre>
@@ -349,7 +385,7 @@
   <dialog id="palette-liens" class="palette" aria-label="Lier une note">
     <div class="palette-contenu">
       <label class="palette-recherche">
-        <span class="accent" aria-hidden="true">[[</span>
+        <span class="accent t-term" aria-hidden="true">[[</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-loupe"/></svg>
         <input id="palette-champ" type="text" placeholder="chercher une note…" aria-label="Chercher une note à lier"
                autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="palette-resultats">
         <kbd>Échap</kbd>
@@ -368,13 +404,29 @@
     </div>
   </dialog>
 
+  <dialog id="dialogue-apparence" class="dialogue dialogue-apparence" aria-labelledby="apparence-titre">
+    <div class="dialogue-contenu">
+      <p id="apparence-titre"><span class="accent"><span class="t-term">$ cairn style</span><span class="t-sobre">Apparence</span></span></p>
+      <div class="styles-choix" role="group" aria-label="Style">
+        <button type="button" data-style-choix="terminal" aria-pressed="true"><span class="style-aa aa-terminal" aria-hidden="true">&gt;_</span><span><strong>Terminal</strong><span class="muet">le style d'origine</span></span></button>
+        <button type="button" data-style-choix="papier" aria-pressed="false"><span class="style-aa aa-papier" aria-hidden="true">Aa</span><span><strong>Papier</strong><span class="muet">gris chauds, en couches</span></span></button>
+        <button type="button" data-style-choix="page" aria-pressed="false"><span class="style-aa aa-page" aria-hidden="true">Aa</span><span><strong>Page nue</strong><span class="muet">le texte et presque rien d'autre</span></span></button>
+      </div>
+      <div class="lumiere-choix" role="group" aria-label="Luminosité">
+        <button type="button" data-lumiere="dark" aria-pressed="true">sombre</button>
+        <button type="button" data-lumiere="light" aria-pressed="false">clair</button>
+      </div>
+      <div class="dialogue-boutons"><button type="button" id="apparence-fermer" class="bouton-principal">fermer</button></div>
+    </div>
+  </dialog>
+
   <dialog id="dialogue" class="dialogue" aria-labelledby="dialogue-titre">
     <form method="dialog" class="dialogue-contenu">
       <p id="dialogue-titre"><span id="dialogue-commande" class="accent"></span> <span id="dialogue-nom"></span></p>
       <p id="dialogue-texte" class="muet"></p>
       <label id="dialogue-zone-champ" class="champ" hidden>
         <span id="dialogue-etiquette" class="champ-etiquette"></span>
-        <span class="invite"><span class="accent" aria-hidden="true">&gt;</span><input id="dialogue-champ" type="text" autocomplete="off" spellcheck="false"></span>
+        <span class="invite"><span class="accent t-term" aria-hidden="true">&gt;</span><input id="dialogue-champ" type="text" autocomplete="off" spellcheck="false"></span>
       </label>
       <div class="dialogue-boutons">
         <button value="annuler" id="dialogue-annuler" class="bouton-discret" formnovalidate>annuler</button>

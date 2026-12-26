@@ -98,5 +98,9 @@ Détail des chantiers ; `CLAUDE.md` n'en garde qu'une ligne dans « En cours ».
 - Analyse fonctionnelle pour une autre session de Claude (conversion d'un ancien système) : [`analyse-fonctionnelle.md`](analyse-fonctionnelle.md).
 - ⏳ Testé avec le faux backend, **essai réel à faire**.
 
+## Icône, reprise (26/12)
+- Six propositions générées avec **Google Nano Banana 3** (`gemini-nano-banana-3`, clé fournie par l'environnement de la session, jamais dans le dépôt) : 1 galets et pierre lumineuse, 2 crépuscule, 3 pile de carnets, 4 galets et carnet ouvert, 5 pixel art, 6 papier découpé. Originaux 1024 px : `maquettes/interface/archive/K6/`.
+- ⏳ **Choix en attente** ; ensuite : décliner en 192, 512, maskable et apple-touch, citer l'outil dans les crédits.
+
 ## Prochains chantiers possibles
 Voir [`IDEES.md`](../IDEES.md) : accès MCP (reporté au passage sur un VPS), table `note_links`.

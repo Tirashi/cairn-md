@@ -1,7 +1,15 @@
 {
   "v": 3,
   "attachments": {},
-  "boards": {},
+  "boards": {
+    "K6-nanobanana.dc.html": {
+      "h": 1090,
+      "title": "Icône · six propositions (à choisir)",
+      "w": 820,
+      "x": 0,
+      "y": 0
+    }
+  },
   "createdOnFiles": {
     "at": "2026-11-05T14:00:00Z",
     "v": 1
@@ -11,19 +19,21 @@
     "view": "canvas"
   },
   "noteOrder": [
-    "tV"
+    "tK"
   ],
   "notes": {
-    "tV": {
+    "tK": {
       "kind": "title1",
-      "maxW": 860,
-      "text": "Aucun choix en cours (anciennes planches dans maquettes/interface/archive/)",
+      "maxW": 820,
+      "text": "En cours · icône de l'application",
       "w": 240,
       "x": 0,
-      "y": 0
+      "y": -200
     }
   },
-  "order": [],
+  "order": [
+    "K6-nanobanana.dc.html"
+  ],
   "pages": [],
   "title": "Cairn — maquette"
 }

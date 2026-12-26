@@ -104,5 +104,9 @@ Détail des chantiers ; `CLAUDE.md` n'en garde qu'une ligne dans « En cours ».
 - Le logo dans l'appli (en-tête, connexion) reste `logo.svg`, non demandé.
 - ⏳ **Essai réel à faire** (iPhone : retirer puis réinstaller l'appli pour voir la nouvelle icône ; Android : mise à jour parfois différée).
 
+## Style plus sobre (26/12)
+- Demande : un style plus sobre pour l'application. Maquette de trois directions (ordinateur, liste et note sur téléphone), planches `maquettes/interface/project/S-*.dc.html` : **A « Terminal apaisé »** (JetBrains Mono gardée, décor retiré), **B « Papier »** (Inter, gris chauds en couches, accord avec l'icône), **C « Page nue »** (texte en Source Serif, sans couleur d'accent, dossiers derrière un menu).
+- ⏳ **Choix en attente** ; aucun code modifié. Polices à créditer si B ou C est retenue. Thème clair à dessiner ensuite.
+
 ## Prochains chantiers possibles
 Voir [`IDEES.md`](../IDEES.md) : accès MCP (reporté au passage sur un VPS), table `note_links`.

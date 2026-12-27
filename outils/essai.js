@@ -1532,6 +1532,7 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       verifier(manifeste.display === 'standalone' && icones.some((i) => i.sizes === '192x192') && icones.some((i) => i.sizes === '512x512')
         && icones.every((i) => fs.existsSync(path.join(RACINE, i.src))), 'manifeste : plein écran, icônes 192 et 512 présentes');
       const page0 = fs.readFileSync(path.join(RACINE, 'index.html'), 'utf8');
+      verifier((page0.match(/<img src="assets\/icone-papier-onglet\.png"/g) || []).length === 3 && !page0.includes('logo.svg'), 'logo de l\'appli : papier découpé (en-tête, connexion)');
       const liens = [...page0.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
       const images = [...new Set([...liens, ...icones.map((i) => i.src)])];
       const manquantes = images.filter((i) => !fs.existsSync(path.join(RACINE, i)) || !sw.includes("'" + i + "'"));

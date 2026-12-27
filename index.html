@@ -37,7 +37,7 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', window.CAIRN_STYLES[style][theme]);
     })();
   </script>
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/icone-papier-onglet.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/icone-papier-onglet.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icone-papier-iphone.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -75,7 +75,7 @@
   <!-- Configuration manquante -->
   <div id="ecran-config" class="ecran ecran-centre" hidden>
     <section class="carte">
-      <h1 class="marque"><img src="assets/logo.svg" alt="" width="32" height="32"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></h1>
+      <h1 class="marque"><img src="assets/icone-papier-onglet.png" alt="" width="32" height="32"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></h1>
       <p><span class="erreur">!</span> Configuration manquante.</p>
       <p class="muet">Renseigner l'URL du projet Supabase et la clé <code>anon</code> dans <code>js/config.js</code>.</p>
     </section>
@@ -84,7 +84,7 @@
   <!-- Connexion -->
   <div id="ecran-connexion" class="ecran ecran-centre" hidden>
     <form id="form-connexion" class="carte" novalidate>
-      <h1 class="marque"><img src="assets/logo.svg" alt="" width="40" height="40"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></h1>
+      <h1 class="marque"><img src="assets/icone-papier-onglet.png" alt="" width="40" height="40"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></h1>
       <p class="muet t-term">$ cairn login</p>
 
       <label class="champ">
@@ -114,7 +114,7 @@
   <div id="ecran-appli" class="ecran appli" data-vue="liste" hidden>
     <header class="barre-haut">
       <button type="button" class="bouton-discret" id="bouton-dossiers" aria-label="Dossiers et tags" title="Dossiers et tags" aria-expanded="false" aria-controls="col-dossiers"><svg class="t-sobre icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
-      <span class="marque marque-petite"><img src="assets/logo.svg" alt="" width="26" height="26"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></span>
+      <span class="marque marque-petite"><img src="assets/icone-papier-onglet.png" alt="" width="26" height="26"><span class="t-term">cairn<span class="accent">_</span></span><span class="t-sobre">Cairn</span></span>
       <label class="invite recherche">
         <span class="accent t-term" aria-hidden="true">&gt;</span><svg class="t-sobre icone" aria-hidden="true"><use href="#i-loupe"/></svg>
         <input id="recherche" type="search" placeholder="grep notes…" aria-label="Rechercher dans les titres et le contenu" autocomplete="off" spellcheck="false">

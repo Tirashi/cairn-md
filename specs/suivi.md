@@ -101,7 +101,7 @@ Détail des chantiers ; `CLAUDE.md` n'en garde qu'une ligne dans « En cours ».
 ## Icône, reprise (26/12)
 - Six propositions générées avec **Google Nano Banana 3** (`gemini-nano-banana-3`, clé fournie par l'environnement de la session, jamais dans le dépôt) : 1 galets et pierre lumineuse, 2 crépuscule, 3 pile de carnets, 4 galets et carnet ouvert, 5 pixel art, 6 papier découpé. Originaux 1024 px : `maquettes/interface/archive/K6/`.
 - **6 « papier découpé » choisie.** Recadrée (carré de 800 px autour du cairn, 600 px et coins arrondis pour l'onglet) : `assets/icone-papier-192`, `-512` (aussi « maskable » : le cairn tient dans le cercle de 80 %), `-iphone` (180), `-onglet` (64). Nouveaux noms de fichiers pour que les appareils voient le changement ; `sw.js` passe à `cairn-v2`.
-- Le logo dans l'appli (en-tête, connexion) reste `logo.svg`, non demandé.
+- Le 27/12, à la demande de l'utilisateur, elle remplace aussi le logo dans l'appli (en-tête, connexion) : `icone-papier-onglet.png`, passée à 128 px. `logo.svg` est gardé, plus utilisé.
 - ⏳ **Essai réel à faire** (iPhone : retirer puis réinstaller l'appli pour voir la nouvelle icône ; Android : mise à jour parfois différée).
 
 ## Style plus sobre (26/12)

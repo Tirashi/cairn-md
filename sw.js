@@ -11,7 +11,6 @@ const COQUILLE = [
   'manifest.webmanifest',
   'css/style.css',
   'css/sobre.css',
-  'assets/logo.svg',
   'assets/icone-papier-192.png',
   'assets/icone-papier-512.png',
   'assets/icone-papier-iphone.png',

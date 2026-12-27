@@ -1410,9 +1410,11 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       await page.evaluate(() => { location.hash = '#/'; });
       verifier(!(await page.locator('.barre-haut #bouton-deconnexion').isVisible()), 'téléphone : logout rangé dans le menu');
       await page.click('#bouton-menu');
-      verifier(await page.locator('#menu-principal [data-menu="logout"]').isVisible() && await page.locator('#menu-principal [data-menu="theme"]').isVisible(), 'téléphone : menu ⋯ avec thème et logout');
-      await page.click('#menu-principal [data-menu="theme"]');
-      verifier((await page.getAttribute('html', 'data-theme')) === 'light', 'téléphone : thème changé depuis le menu');
+      verifier(await page.locator('#menu-principal [data-menu="logout"]').isVisible() && await page.locator('#menu-principal [data-menu="apparence"]').isVisible() && await page.locator('#menu-principal [data-menu="theme"]').count() === 0, 'téléphone : menu ⋯ avec apparence et logout, sans second réglage clair / sombre');
+      await page.click('#menu-principal [data-menu="apparence"]');
+      await page.click('#dialogue-apparence [data-lumiere="light"]');
+      await page.click('#apparence-fermer');
+      verifier((await page.getAttribute('html', 'data-theme')) === 'light', 'téléphone : clair choisi dans la fenêtre apparence');
       if (process.argv.includes('--captures')) {
         const dossier = process.argv[process.argv.indexOf('--captures') + 1] || '.';
         await page.click('#ecran-appli .barre-haut [data-action="theme"]', { force: true }).catch(() => {});
@@ -1587,7 +1589,7 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       await page.waitForSelector('#ecran-appli:not([hidden])');
       await page.click('#bouton-nouvelle');
       await page.waitForSelector('#note:not([hidden])');
-      for (const [largeur, attendu] of [[1280, 10], [390, 11]]) {
+      for (const [largeur, attendu] of [[1280, 9], [390, 10]]) {
         await page.setViewportSize({ width: largeur, height: 844 });
         const menus = [];
         for (const style of ['terminal', 'papier', 'page']) {

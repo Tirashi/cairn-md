@@ -872,7 +872,6 @@ function brancherMenu() {
     if (action === 'import') $('import-fichier').click();
     if (action === 'import-dossier') $('import-dossier').click();
     if (action === 'apparence') ouvrirApparence();
-    if (action === 'theme') document.querySelector('.barre-haut [data-action="theme"]').click();
     if (action === 'logout') $('bouton-deconnexion').click();
   });
   for (const id of ['import-fichier', 'import-dossier']) {

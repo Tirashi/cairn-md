@@ -87,6 +87,14 @@ function verifier(condition, libelle) {
   if (!condition) echecs++;
 }
 
+// Clair ou sombre, par le seul chemin de l'appli : menu ⋯ › Apparence.
+async function luminosite(page, valeur) {
+  await page.click('#bouton-menu');
+  await page.click('[data-menu="apparence"]');
+  await page.click('[data-lumiere="' + valeur + '"]');
+  await page.click('#apparence-fermer');
+}
+
 async function nouvellePage(navigateur, base, { configure, schema = 'dark', sw = false, options = {} }) {
   // Le service worker intercepterait les requêtes avant les routes de l'essai : bloqué ici, testé à part.
   const contexte = await navigateur.newContext({ colorScheme: schema, serviceWorkers: sw ? 'allow' : 'block', ...options });
@@ -175,8 +183,9 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       await page.waitForSelector('#ecran-appli:not([hidden])');
       verifier(true, 'session gardée après rechargement');
 
-      await page.click('#ecran-appli [data-action="theme"]');
+      await luminosite(page, 'light');
       verifier((await page.getAttribute('html', 'data-theme')) === 'light', 'bascule vers le thème clair');
+      verifier(await page.locator('#ecran-appli [data-action="theme"]').count() === 0, 'clair / sombre : un seul réglage dans l\'appli, la fenêtre apparence');
       await page.reload();
       await page.waitForSelector('#ecran-appli:not([hidden])');
       verifier((await page.getAttribute('html', 'data-theme')) === 'light', 'thème clair retenu après rechargement');
@@ -201,7 +210,7 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
         await page.fill('#connexion-mdp', 'secret');
         await page.click('#connexion-bouton');
         await page.waitForSelector('#ecran-appli:not([hidden])');
-        await page.click('#ecran-appli [data-action="theme"]');
+        await luminosite(page, 'dark');
         await page.screenshot({ path: path.join(dossier, 'appli-desktop.png') });
       }
     }
@@ -694,14 +703,14 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       verifier((await page.textContent('#note-apercu .bloc-mermaid-erreur')).startsWith('mermaid : '), 'diagramme invalide : message d\'erreur à sa place');
       verifier(await page.evaluate(() => !document.querySelector('body > [id^="dcairn-mermaid"], body > svg[id^="cairn-mermaid"]')), 'pas de reste de mermaid dans la page');
 
-      await page.click('#ecran-appli [data-action="theme"]');
+      await luminosite(page, 'light');
       await page.waitForFunction(() => getComputedStyle(document.querySelector('#note-apercu .hljs-keyword')).color === 'rgb(138, 90, 18)', null, { timeout: 15000 });
       verifier(true, 'thème clair : couleurs du code adaptées');
       await page.waitForSelector('#note-apercu .mermaid-svg svg', { timeout: 15000 });
       verifier(true, 'thème clair : diagramme redessiné');
       if (process.argv.includes('--captures')) {
         const dossier = process.argv[process.argv.indexOf('--captures') + 1] || '.';
-        await page.click('#ecran-appli [data-action="theme"]');
+        await luminosite(page, 'dark');
         await page.waitForSelector('#note-apercu .mermaid-svg svg', { timeout: 15000 });
         await page.waitForTimeout(300);
         await page.screenshot({ path: path.join(dossier, 'code-mermaid.png') });
@@ -1417,8 +1426,7 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       verifier((await page.getAttribute('html', 'data-theme')) === 'light', 'téléphone : clair choisi dans la fenêtre apparence');
       if (process.argv.includes('--captures')) {
         const dossier = process.argv[process.argv.indexOf('--captures') + 1] || '.';
-        await page.click('#ecran-appli .barre-haut [data-action="theme"]', { force: true }).catch(() => {});
-        await page.evaluate(() => document.querySelector('.barre-haut [data-action="theme"]').click());
+        await luminosite(page, 'dark');
         await page.setInputFiles('#import-fichier', { name: 'cairn-retouche.zip', mimeType: 'application/zip', buffer: tampon });
         await page.waitForSelector('#import-resume:not([hidden])');
         await page.screenshot({ path: path.join(dossier, 'import-mobile.png') });

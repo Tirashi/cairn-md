@@ -28,6 +28,9 @@ Cycle : une **idée** tient en quelques lignes ici ; dès qu'on la travaille (ma
 - **Plan de la note** : liste cliquable des titres `#` de la note ouverte, pour les longues notes.
 - **Palette de commandes** (`Ctrl+P`) : aller à une note ou lancer une action (nouvelle note, export, thème…) au clavier, en réutilisant la fenêtre « lier une note ».
 
+## À creuser
+- **Thèmes en JSON** (27/12, idée de l'utilisateur) : harmoniser les styles pour qu'un thème soit un petit fichier (couleurs, polices, etc.) géré dans « Apparence ». État des lieux : les couleurs, l'arrondi et la police principale sont déjà des variables CSS, mais Papier et Page nue ont aussi plus de 200 règles à eux dans `css/sobre.css` (tailles, icônes, disposition), et le Terminal ses textes (`$`, `.md`, `├─`). Piste : 1. une structure commune, les différences devenant des options, et les trois styles actuels réécrits en JSON ; 2. importer / exporter un thème ; 3. éventuellement un éditeur dans l'appli. À prévoir : valeurs vérifiées à l'import (couleurs, polices), contraste, versions sombre et claire. À décider : ce que le Terminal garde de propre à lui.
+
 ## Autres idées proposées (06/11)
 - Modèles de notes (`{{date}}`) ; coller une image (stockage Supabase, 1 Go gratuit) ; épingler des notes ; notes orphelines et liens cassés ; graphe des notes ; partager une note en lecture par lien public (RLS à part).
 

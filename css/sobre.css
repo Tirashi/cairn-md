@@ -56,7 +56,7 @@
 }
 .sobre .barre-haut .bouton-discret:hover, .sobre .entete-note .bouton-discret:hover, .sobre .barre-haut .bouton-principal:hover,
 .sobre .barre-haut [aria-expanded="true"].bouton-discret { background: var(--surface); color: var(--text); }
-.sobre .barre-haut [data-action="theme"], .sobre .barre-haut #bouton-deconnexion { display: none; }
+.sobre .barre-haut #bouton-deconnexion { display: none; }
 .sobre .zone-jour #menu-jour { z-index: 30; }
 
 /* Recherche */

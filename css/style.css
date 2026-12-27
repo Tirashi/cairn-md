@@ -983,7 +983,7 @@ button.historique-version:hover { background: var(--surface); }
   #etat-mots { display: none; }
   .palette { margin-top: 8px; max-height: calc(100dvh - 16px); }
   .palette-resultats li { padding: 11px 14px; }
-  .barre-haut [data-action="theme"], .barre-haut #bouton-deconnexion { display: none; }
+  .barre-haut #bouton-deconnexion { display: none; }
   #ecran-appli[data-vue="note"] #menu-principal .menu-note { display: flex; }
   /* Sur téléphone, l'historique passe dans le menu ⋯ pour laisser de la place au titre. */
   #bouton-historique, #ecran-appli:not([data-vue="note"]) #menu-principal .menu-note { display: none; }

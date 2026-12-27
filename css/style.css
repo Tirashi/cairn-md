@@ -77,6 +77,8 @@ code { background: var(--code-bg); padding: 0 4px; border-radius: 3px; }
 .ok { color: var(--ok); }
 .erreur { color: var(--erreur); }
 
+.icone { width: 20px; height: 20px; flex: 0 0 auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
 .curseur { color: var(--accent); animation: clignote 1s steps(1) infinite; }
 @keyframes clignote { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .curseur { animation: none; } }
@@ -760,7 +762,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   text-align: left;
 }
 .menu button:hover, .menu button:focus-visible { background: var(--accent-fond); color: var(--accent); outline: none; }
-.menu-mobile { display: none; }
+/* Menu ⋯ : mêmes entrées, mêmes mots et mêmes icônes dans tous les styles */
+#menu-principal { max-height: calc(100dvh - 76px); overflow-y: auto; }
+#menu-principal button { flex-shrink: 0; display: flex; align-items: center; gap: 12px; }
+#menu-principal button[hidden] { display: none; }
+#menu-principal .menu-note { display: none; }   /* sur ordinateur, l'historique a son bouton dans l'en-tête de la note */
+#menu-principal .icone { color: var(--muted); }
+#menu-principal button:hover .icone, #menu-principal .accent .icone { color: inherit; }
 .menu-jour button { display: flex; justify-content: space-between; gap: 16px; }
 .menu-date { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 8px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text); }
 .menu-date input { min-height: 40px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--rayon); background: var(--bg); color: var(--text); font: inherit; color-scheme: dark light; }
@@ -976,9 +984,9 @@ button.historique-version:hover { background: var(--surface); }
   .palette { margin-top: 8px; max-height: calc(100dvh - 16px); }
   .palette-resultats li { padding: 11px 14px; }
   .barre-haut [data-action="theme"], .barre-haut #bouton-deconnexion { display: none; }
-  .menu-mobile { display: block; }
+  #ecran-appli[data-vue="note"] #menu-principal .menu-note { display: flex; }
   /* Sur téléphone, l'historique passe dans le menu ⋯ pour laisser de la place au titre. */
-  #bouton-historique, #ecran-appli:not([data-vue="note"]) .menu-note { display: none; }
+  #bouton-historique, #ecran-appli:not([data-vue="note"]) #menu-principal .menu-note { display: none; }
   .choix-conflit button { min-height: 44px; }
   .carte-installation { right: 12px; left: 12px; width: auto; }
 }

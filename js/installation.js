@@ -17,17 +17,25 @@ function repoussee() {
 }
 
 function majInterface() {
-  $('menu-installer').hidden = !possible();
+  $('menu-installer').hidden = installee();      // toujours proposée hors de l'application installée
   if (!possible()) $('carte-installation').hidden = true;
 }
 
 /** Montre la carte (une fois connecté), sauf si elle a été repoussée il y a moins de 30 jours. */
 export function proposerInstallation() {
   if (!possible() || repoussee()) return;
-  $('carte-installation-texte').textContent = ios() && !invite
+  montrerCarte();
+}
+
+/** Sans invitation du navigateur (déjà installée, refusée il y a peu, ou navigateur sans installation) : la marche à suivre. */
+function montrerCarte() {
+  $('carte-installation-texte').textContent = !invite && !ios()
+    ? 'Le navigateur ne propose pas l\'installation ici. Cairn est peut-être déjà installée : cherchez son icône parmi vos applications. Sinon, ouvrez le menu du navigateur (⋮), puis « Ajouter à l\'écran d\'accueil » ou « Installer ».'
+    : ios() && !invite
     ? 'Sur iPhone : touchez Partager, puis « Sur l\'écran d\'accueil ». Cairn s\'ouvrira en plein écran, notes lisibles sans réseau.'
     : 'Icône sur l\'écran d\'accueil, plein écran, notes lisibles et modifiables sans réseau.';
-  $('carte-installer').textContent = ios() && !invite ? 'compris' : 'installer';
+  $('carte-installer').textContent = invite ? 'installer' : 'compris';
+  $('carte-plus-tard').hidden = !possible();
   $('carte-installation').hidden = false;
 }
 
@@ -59,7 +67,7 @@ export function brancherInstallation() {
   });
   $('menu-installer').addEventListener('click', () => {
     if (invite) installer();
-    else { try { localStorage.removeItem(CLE_PLUS_TARD); } catch { /* */ } proposerInstallation(); }
+    else { try { localStorage.removeItem(CLE_PLUS_TARD); } catch { /* */ } montrerCarte(); }
   });
   majInterface();
 }

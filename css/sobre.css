@@ -5,35 +5,34 @@
   --bg: #2c2a28; --fond-nav: #1d1c1a; --fond-liste: #242321;
   --surface: #35322f; --text: #e7e3dc; --muted: #a8a298; --faible: #9a948a;
   --accent: #e3b06a; --accent-texte: #1d1c1a; --accent-fond: rgba(227, 176, 106, 0.13);
-  --border: #413d39; --code-bg: #23211f; --rayon: 8px;
+  --border: #48433e; --code-bg: #23211f; --rayon: 8px;
   --code-mot: #e3b06a; --code-commentaire: #9a948a;
 }
 [data-style="papier"][data-theme="light"] {
   --bg: #fbf9f4; --fond-nav: #e9e4da; --fond-liste: #f3efe7;
   --surface: #e6dfd2; --text: #2b2824; --muted: #655e53; --faible: #6b6357;
   --accent: #85530f; --accent-texte: #ffffff; --accent-fond: rgba(133, 83, 15, 0.10);
-  --border: #d9d2c5; --code-bg: #f1ece2;
+  --border: #cfc6b6; --code-bg: #f1ece2;
   --code-mot: #85530f; --code-commentaire: #6b6357;
 }
 [data-style="page"] {
   --bg: #161616; --fond-nav: #1e1e1e; --fond-liste: #161616;
   --surface: #232323; --text: #dcdcda; --muted: #989895; --faible: #868683;
   --accent: #dcdcda; --accent-texte: #161616; --accent-fond: rgba(220, 220, 218, 0.09);
-  --border: #2b2b2b; --code-bg: #1e1e1e; --rayon: 8px;
+  --border: #363636; --code-bg: #1e1e1e; --rayon: 8px;
   --code-mot: #dcdcda; --code-fonction: #a9bccb; --code-chaine: #aebfa3; --code-nombre: #cbb09f; --code-commentaire: #868683;
 }
 [data-style="page"][data-theme="light"] {
   --bg: #fbfbf9; --fond-nav: #ffffff; --fond-liste: #fbfbf9;
   --surface: #eeeeeb; --text: #232322; --muted: #63635f; --faible: #71716d;
   --accent: #232322; --accent-texte: #fbfbf9; --accent-fond: rgba(35, 35, 34, 0.07);
-  --border: #e2e2de; --code-bg: #f1f1ee;
+  --border: #d6d6d1; --code-bg: #f1f1ee;
   --code-mot: #232322; --code-fonction: #35566e; --code-chaine: #47613a; --code-nombre: #8a4e33; --code-commentaire: #71716d;
 }
 
 /* ---------- Commun ---------- */
 
 .sobre body { font-size: 15px; }
-.sobre .icone { width: 20px; height: 20px; flex: 0 0 auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .sobre .marque { font-weight: 700; }
 .sobre .curseur { display: none; }
 .sobre .bouton-principal, .sobre .bouton-danger { font-weight: 600; }
@@ -58,7 +57,6 @@
 .sobre .barre-haut .bouton-discret:hover, .sobre .entete-note .bouton-discret:hover, .sobre .barre-haut .bouton-principal:hover,
 .sobre .barre-haut [aria-expanded="true"].bouton-discret { background: var(--surface); color: var(--text); }
 .sobre .barre-haut [data-action="theme"], .sobre .barre-haut #bouton-deconnexion { display: none; }
-.sobre .menu-mobile { display: block; }
 .sobre .zone-jour #menu-jour { z-index: 30; }
 
 /* Recherche */
@@ -71,10 +69,9 @@
 .sobre .panneau-filtres { border-radius: 12px; }
 
 /* Barre et colonnes */
-.sobre .barre-haut { border-bottom: 0; }
-.sobre .col-dossiers { background: var(--fond-nav); border: 0; padding: 8px 12px 16px; }
-.sobre .col-liste { background: var(--fond-liste); border: 0; }
-.sobre .barre-etat { border: 0; background: var(--bg); color: var(--faible); font-size: 12px; }
+.sobre .col-dossiers { background: var(--fond-nav); padding: 12px 12px 16px; }
+.sobre .col-liste { background: var(--fond-liste); }
+.sobre .barre-etat { background: var(--bg); color: var(--faible); font-size: 12px; }
 .sobre .etat-utilisateur { display: none; }
 
 /* Dossiers et tags */
@@ -94,11 +91,9 @@
 .sobre .nuage-tags .nav-compte { display: none; }
 
 /* Liste */
-.sobre .entete-liste { border: 0; padding: 4px 22px 8px; font-size: 13px; }
+.sobre .entete-liste { padding: 10px 22px; font-size: 13px; }
 .sobre .filtre-actif { color: var(--muted); }
-.sobre .liste-notes li { border: 0; }
-.sobre .liste-notes a { margin: 0 8px 2px; padding: 11px 14px; border-radius: 10px; gap: 3px; }
-.sobre .liste-notes a[aria-current="true"] { box-shadow: none; }
+.sobre .liste-notes a { padding: 12px 22px; gap: 3px; }
 .sobre .ln-haut { align-items: baseline; }
 .sobre .ln-nom { font-size: 14px; font-weight: 600; }
 .sobre .ln-date { font-size: 12px; }
@@ -122,10 +117,10 @@
 .sobre .vue-taches .entete-note, .sobre .vue-graphe .entete-note { padding-left: 24px; }
 .sobre .vue-taches .bouton-retour, .sobre .vue-graphe .bouton-retour { margin-left: 0; }
 .sobre .taches-liste { padding: 0 32px; }
-.sobre .tache { font-size: 15px; border-color: transparent; }
+.sobre .tache { font-size: 15px; }
 .sobre .tache-note { font-size: 13px; }
 
-.sobre .meta-note { border: 0; padding: 0 40px 6px; gap: 2px 14px; align-items: center; }
+.sobre .meta-note { padding: 0 40px 8px; gap: 2px 14px; align-items: center; }
 .sobre .champ-dossier { flex: 0 1 auto; max-width: 100%; }
 .sobre .invite-dossier { height: 34px; padding: 0; border: 0; border-radius: 0; }
 .sobre .invite-dossier:focus-within { box-shadow: 0 1px 0 var(--accent); }
@@ -168,7 +163,7 @@
 .sobre .apercu pre, .sobre .apercu .bloc-code { border-color: transparent; }
 .sobre .apercu pre { padding: 14px 16px; }
 .sobre .apercu code { font-size: 13px; }
-.sobre .liens-entrants { border: 0; padding: 12px var(--marge) 24px; font-size: 14px; }
+.sobre .liens-entrants { padding: 12px var(--marge) 24px; font-size: 14px; }
 
 .sobre .apercu input[type="checkbox"], .sobre .tache input {
   appearance: none; display: inline-block; overflow: hidden; vertical-align: -3px; width: 17px; height: 17px; margin-right: 10px;
@@ -194,8 +189,7 @@
 [data-style="page"] .ln-extrait, [data-style="page"] .ln-meta { display: none; }
 [data-style="page"] .ln-nom { font-size: 17px; font-weight: 400; }
 [data-style="page"] .ln-date { font-size: 13px; }
-[data-style="page"] .liste-notes a { padding: 8px 14px; }
-[data-style="page"] .liste-notes a[aria-current="true"] { background: transparent; }
+[data-style="page"] .liste-notes a { padding: 10px 22px; }
 [data-style="page"] .liste-notes a[aria-current="true"] .ln-nom { font-weight: 600; }
 [data-style="page"] .ligne-nav { font-size: 16px; }
 
@@ -203,7 +197,6 @@
 
 @media (min-width: 761px) {
   .sobre .appli { position: relative; }
-  .sobre .menu-note { display: none; }
   .sobre .barre-haut { flex-wrap: nowrap; gap: 0; height: 68px; padding: 0 24px 0 0; }
   .sobre .recherche { order: 1; }
   .sobre #bouton-nouvelle { order: 2; }
@@ -220,7 +213,6 @@
   [data-style="papier"] .barre-etat { background: linear-gradient(90deg, var(--fond-nav) 0 220px, var(--fond-liste) 220px 540px, var(--bg) 540px); }
 
   [data-style="page"] .colonnes { grid-template-columns: 300px minmax(0, 1fr); }
-  [data-style="page"] .col-liste { border-right: 1px solid var(--border); }
   [data-style="page"] .barre-haut, [data-style="page"] .barre-etat { background: linear-gradient(90deg, transparent 299px, var(--border) 299px 300px, transparent 300px); }
   /* Page nue : le logo seul, à côté de ☰ (pas la place pour le nom) */
   [data-style="page"] .barre-haut .marque { order: 1; margin-left: 8px; }
@@ -248,6 +240,10 @@
   [data-style="papier"] .col-dossiers { border-top: 68px solid var(--fond-nav); padding-top: 8px; }
   .sobre .col-note { padding-top: 6px; }
   .sobre .entete-note { padding-right: 16px; }
+  .sobre .note .titre-note { padding-top: 24px; }   /* le filet de la barre passe entre les outils et le titre */
+  .sobre .vue-taches .entete-note, .sobre .vue-graphe .entete-note { min-height: 62px; }
+  [data-style="papier"] .colonnes::before, [data-style="page"] .colonnes::before { content: ''; position: absolute; z-index: 1; top: 0; height: 68px; border-right: 1px solid var(--border); left: 0; width: 300px; pointer-events: none; }
+  [data-style="papier"] .colonnes::before { left: 219px; width: 321px; border-left: 1px solid var(--border); }
   .sobre .entete-note::after { content: ''; order: 4; flex: 0 0 88px; }
   [data-style="page"] .entete-note::after { flex-basis: 48px; }
   .sobre #note-vide { margin-top: 68px; padding: 16px 40px; }
@@ -277,10 +273,10 @@
   .sobre #bouton-nouvelle { position: fixed; z-index: 12; right: 20px; bottom: calc(48px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: var(--accent-texte); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
   .sobre #bouton-nouvelle .icone { width: 26px; height: 26px; }
   .sobre .liste-notes { padding-bottom: 90px; }
-  .sobre .nav-mobile { border: 0; padding: 0 24px; }
-  .sobre .entete-liste { padding: 4px 24px 8px; }
+  .sobre .nav-mobile { padding: 4px 24px; }
+  .sobre .entete-liste { padding: 10px 24px; }
   .sobre .filtre-actif { display: none; }
-  .sobre .liste-notes a { margin: 0 10px 2px; }
+  .sobre .liste-notes a { padding-inline: 24px; }
   .sobre .liste-notes a, .sobre .ligne-nav { min-height: 44px; }
   .sobre .sous-dossiers .ligne-nav { padding: 0; width: 100%; }
   .sobre .sous-dossiers li { display: flex; }
@@ -291,11 +287,14 @@
 
   /* Note ouverte : une seule ligne d'outils, le menu à droite */
   .sobre .appli { position: relative; }
-  .sobre .appli[data-vue="note"] .barre-haut { position: absolute; z-index: 21; top: 6px; right: 8px; min-height: 0; padding: 0; background: none; }
+  .sobre .appli[data-vue="note"] .barre-haut { position: absolute; z-index: 21; top: 6px; right: 8px; min-height: 0; padding: 0; border: 0; background: none; }
   .sobre .appli[data-vue="note"] .barre-haut > :not(.menu-zone:not(.zone-jour)) { display: none; }
   .sobre .entete-note { padding: 6px 52px 0 24px; }
   .sobre .entete-note .bouton-retour { margin-left: -14px; }
-  .sobre .titre-note { margin-right: -28px; padding-top: 4px; }
+  .sobre .titre-note { margin-right: -28px; padding-top: 14px; }
+  .sobre .entete-note { position: relative; }
+  .sobre .note .entete-note::before { content: ''; position: absolute; left: 0; right: 0; top: 55px; border-top: 1px solid var(--border); }
+  .sobre .vue-taches .entete-note, .sobre .vue-graphe .entete-note { border-bottom: 1px solid var(--border); }
   .sobre .vue-taches .entete-note, .sobre .vue-graphe .entete-note { padding-left: 24px; }
   .sobre .vue-taches .bouton-retour, .sobre .vue-graphe .bouton-retour { margin-left: -14px; }
   .sobre .bascule button { padding: 0 2px; min-height: 44px; }

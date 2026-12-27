@@ -1577,6 +1577,44 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
       verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
     }
 
+    console.log('Menu ⋯ et séparations : les mêmes dans les trois styles');
+    {
+      const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true });
+      await page.goto(base + '/');
+      await page.fill('#connexion-email', 'essai@cairn.local');
+      await page.fill('#connexion-mdp', 'secret');
+      await page.click('#connexion-bouton');
+      await page.waitForSelector('#ecran-appli:not([hidden])');
+      await page.click('#bouton-nouvelle');
+      await page.waitForSelector('#note:not([hidden])');
+      for (const [largeur, attendu] of [[1280, 10], [390, 11]]) {
+        await page.setViewportSize({ width: largeur, height: 844 });
+        const menus = [];
+        for (const style of ['terminal', 'papier', 'page']) {
+          await page.click('#bouton-menu');
+          await page.click('[data-menu="apparence"]');
+          await page.click('[data-style-choix="' + style + '"]');
+          await page.click('#apparence-fermer');
+          await page.click('#bouton-menu');
+          menus.push(await page.locator('#menu-principal button').evaluateAll((l) => l.filter((b) => b.offsetWidth).map((b) => b.innerText.trim() + (b.offsetHeight > 48 ? ' (2 lignes)' : '')).join('|')));
+          await page.click('#bouton-menu');
+          const filets = await page.evaluate(() => {
+            const b = (s, c) => parseFloat(getComputedStyle(document.querySelector(s))[c]);
+            return b('.meta-note', 'borderBottomWidth') && b('.barre-etat', 'borderTopWidth') && b('.entete-liste', 'borderBottomWidth') && b('.liste-notes li', 'borderBottomWidth');
+          });
+          verifier(filets === 1, style + ', ' + largeur + ' px : filets entre les zones et entre les notes');
+        }
+        verifier(new Set(menus).size === 1 && menus[0].split('|').length === attendu && !menus[0].includes('2 lignes'), 'menu identique, ' + largeur + ' px (' + menus[0] + ')');
+      }
+      // Navigateur sans invitation d'installation : l'entrée reste, avec la marche à suivre.
+      await page.click('#bouton-menu');
+      await page.click('#menu-installer');
+      verifier((await page.textContent('#carte-installation-texte')).includes('peut-être déjà installée') && await page.isHidden('#carte-plus-tard'), 'installer sans invitation : marche à suivre');
+      await page.click('#carte-installer');
+      verifier(await page.isHidden('#carte-installation'), 'carte refermée par « compris »');
+      verifier(erreurs.length === 0, 'aucune erreur JS ' + erreurs.join(' | '));
+    }
+
     console.log('Proposition d\'installation (iPhone)');
     {
       const { page, erreurs } = await nouvellePage(navigateur, base, { configure: true });

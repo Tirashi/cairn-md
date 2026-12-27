@@ -35,7 +35,6 @@
 .sobre body { font-size: 15px; }
 .sobre .icone { width: 20px; height: 20px; flex: 0 0 auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .sobre .marque { font-weight: 700; }
-.sobre .barre-haut .marque img { display: none; }
 .sobre .curseur { display: none; }
 .sobre .bouton-principal, .sobre .bouton-danger { font-weight: 600; }
 .sobre .champ-etiquette::first-letter, .sobre .dialogue-boutons button::first-letter, .sobre #connexion-bouton::first-letter,
@@ -214,7 +213,7 @@
 
   [data-style="papier"] .barre-haut { background: linear-gradient(90deg, var(--fond-nav) 0 220px, var(--fond-liste) 220px 540px, var(--bg) 540px); }
   [data-style="papier"] .colonnes { grid-template-columns: 220px 320px minmax(0, 1fr); }
-  [data-style="papier"] .barre-haut .marque { flex: 0 0 220px; padding-left: 24px; }
+  [data-style="papier"] .barre-haut .marque { flex: 0 0 220px; padding-left: 22px; }
   [data-style="papier"] .recherche { flex: 0 0 240px; margin-left: 16px; }
   [data-style="papier"] #bouton-nouvelle { flex: 0 0 40px; margin: 0 16px 0 8px; background: var(--surface); color: var(--text); }
   [data-style="papier"] .panneau-filtres { left: 236px; }
@@ -223,9 +222,11 @@
   [data-style="page"] .colonnes { grid-template-columns: 300px minmax(0, 1fr); }
   [data-style="page"] .col-liste { border-right: 1px solid var(--border); }
   [data-style="page"] .barre-haut, [data-style="page"] .barre-etat { background: linear-gradient(90deg, transparent 299px, var(--border) 299px 300px, transparent 300px); }
-  [data-style="page"] .barre-haut .marque { display: none; }
+  /* Page nue : le logo seul, à côté de ☰ (pas la place pour le nom) */
+  [data-style="page"] .barre-haut .marque { order: 1; margin-left: 8px; }
+  [data-style="page"] .barre-haut .marque > span { display: none; }
   [data-style="page"] #bouton-dossiers { display: inline-flex; margin-left: 12px; }
-  [data-style="page"] .recherche { margin-left: 116px; }
+  [data-style="page"] .recherche { margin-left: 82px; }
   [data-style="page"] .zone-jour { order: 1; }
   [data-style="page"] .zone-jour .menu { left: 0; right: auto; }
   [data-style="page"] .panneau-filtres { left: 12px; }

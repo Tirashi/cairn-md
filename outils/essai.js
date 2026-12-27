@@ -566,6 +566,7 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
         await choisir(style);
         verifier((await page.getAttribute('html', 'data-style')) === style && (await noms()) === 'Potager,Été', style + ' : vrais titres dans la liste');
         verifier(!(await page.locator('.t-term:visible').count()), style + ' : décor du terminal retiré');
+        verifier(await page.isVisible('.barre-haut .marque img'), style + ' : logo en haut (ordinateur)');
         await page.click('.ln-nom[title="Potager"]');
         for (const [mode, largeur, hauteur] of [['edit', 1280, 800], ['split', 1280, 800], ['split', 900, 800], ['edit', 390, 844]]) {
           await page.setViewportSize({ width: largeur, height: hauteur });
@@ -580,6 +581,8 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
         }
         await page.click('#note .bouton-retour');
         // Téléphone : la loupe s'ouvre en champ de recherche.
+        await page.waitForSelector('#ecran-appli[data-vue="liste"]');
+        verifier(await page.isVisible('.barre-haut .marque img'), style + ' : logo en haut (téléphone)');
         await page.click('.recherche .icone');
         await page.fill('#recherche', 'court');
         verifier((await noms()) === 'Été' && (await page.locator('#recherche').boundingBox()).width > 150, style + ', téléphone : loupe et recherche');
@@ -588,6 +591,11 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
         const plus = await page.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return r('#bouton-nouvelle').right <= r('.col-liste').right; });
         verifier(plus, style + ' : « + » au-dessus de la liste');
       }
+      const extraits = await page.evaluate(async () => {
+        const { extrait } = await import('/js/markdown.js');
+        return ["Point d'entrée du thème **Dev**. Retour : [[_Accueil]].", '**Gras** au début', '- [ ] *italique* et ~~barré~~', '# Titre\n---\n> voir [le site](https://x.fr) et `a**b**`', 'me_os et 2 * 3 * 4, __fort__ _doux_'].map((t) => extrait(t));
+      });
+      verifier(extraits.join('|') === "Point d'entrée du thème Dev. Retour : _Accueil.|Gras au début|italique et barré|voir le site et a**b**|me_os et 2 * 3 * 4, fort doux", 'extraits de la liste sans signes Markdown (' + extraits.join(' | ') + ')');
       // Page nue : dossiers dans un volet.
       verifier(!(await page.isVisible('#col-dossiers')), 'page : dossiers rangés');
       await page.click('#bouton-dossiers');

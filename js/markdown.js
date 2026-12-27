@@ -87,12 +87,24 @@ export function colorer(texte) {
   }).join('');
 }
 
-/** Premier extrait lisible du contenu, pour la liste (liens [[…]] réduits à leur texte). */
+/** Texte d'une ligne sans ses signes Markdown (gras, italique, barré, liens) ; le code `…` est gardé tel quel. */
+function sansMarques(ligne) {
+  return ligne.split(/(`[^`]+`)/).map((m, i) => (i % 2 ? m.slice(1, -1) : m
+    .replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (_, a, b) => b || a)
+    .replace(/!?\[([^\]\n]*)\]\([^)\n]*\)/g, '$1')
+    .replace(/(\*\*|~~)(?=\S)(.+?)(?<=\S)\1/g, '$2')
+    .replace(/(?<![\p{L}\p{N}_])__(?=\S)(.+?)(?<=\S)__(?![\p{L}\p{N}_])/gu, '$1')
+    .replace(/(?<![\p{L}\p{N}*])\*(?=[^\s*])([^*]+?)(?<=\S)\*(?![\p{L}\p{N}*])/gu, '$1')
+    .replace(/(?<![\p{L}\p{N}_])_(?=[^\s_])([^_]+?)(?<=\S)_(?![\p{L}\p{N}_])/gu, '$1'))).join('');
+}
+
+/** Premier extrait lisible du contenu, pour la liste (sans signes Markdown). */
 export function extrait(markdown, longueur = 90) {
   for (const ligne of (markdown || '').split('\n')) {
     if (/^#{1,6}\s/.test(ligne)) continue;          // les titres répètent souvent le nom de la note
-    const t = ligne.replace(/^\s*(#{1,6}|>|[-*+]|\d+[.)]|```.*)\s*/, '').trim();
-    const lisible = t.replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (_, a, b) => b || a);
+    if (/^\s*(```|([-*_])(\s*\2){2,}\s*$)/.test(ligne)) continue;   // clôture de code, trait de séparation
+    const t = ligne.replace(/^\s*(>\s*)*((?:[-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?)?/, '').trim();
+    const lisible = sansMarques(t).trim();
     if (lisible) return lisible.length > longueur ? lisible.slice(0, longueur - 1) + '…' : lisible;
   }
   return '';

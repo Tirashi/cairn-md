@@ -75,14 +75,13 @@
 .sobre .etat-utilisateur { display: none; }
 
 /* Dossiers et tags */
-.sobre .nav-prefixe { display: none; }
-.sobre .ligne-arbre { padding-left: calc(var(--niveau, 0) * 16px); }
+.sobre .nav-prefixe { font-family: var(--police-code); font-size: 13px; }   /* branches ├─ └─, comme dans le Terminal */
+.sobre .ligne-arbre { padding-left: 12px; }
+.sobre .ligne-nav .nav-nom { margin-right: auto; }
 .sobre .ligne-nav { min-height: 34px; margin: 0; padding: 0 12px; border-radius: 8px; font-size: 14px; color: var(--muted); justify-content: space-between; }
 .sobre .ligne-nav[aria-current="true"] { box-shadow: none; }
 .sobre .ligne-nav[aria-current="true"] .nav-nom { color: var(--text); font-weight: 500; }
-.sobre .arbre .pli-vide { display: none; }
-.sobre .arbre .bouton-replier { order: 2; width: 24px; }
-.sobre .arbre .bouton-mv { order: 3; }
+.sobre .ligne-arbre .ligne-nav { padding-left: 6px; }
 .sobre .bouton-mv { border: 0; font-size: 12px; }
 .sobre .col-dossiers > .titre-section { display: none; }
 .sobre .nuage-tags { padding: 18px 12px 0; gap: 2px 14px; }
@@ -134,10 +133,10 @@
 .sobre .bouton-tag { border: 0; padding: 0; font-size: 13px; color: var(--faible); }
 @media (hover: none) { .sobre .puce button { opacity: 1; } }
 
-/* Écriture : JetBrains Mono, sans numéros de ligne, signes en gris */
-.sobre .editeur { --gouttiere: 0px; font-size: 15px; line-height: 1.8; }
+/* Écriture : JetBrains Mono, numéros de ligne dans la marge (le texte reste aligné sur le titre), signes en gris */
+.sobre .editeur { font-size: 15px; line-height: 1.8; }
 .sobre .editeur-fond, .sobre .editeur-saisie { padding: 14px var(--marge) 40vh; }
-.sobre .ed-ligne::before { display: none; }
+.sobre .ed-ligne::before { left: -40px; width: 30px; line-height: 27px; }
 .sobre .md-titre { color: var(--text); text-shadow: 0 0 0.6px currentColor; }
 .sobre .md-marque, .sobre .md-citation { color: var(--faible); }
 .sobre .md-lien-note { background: none; }
@@ -300,7 +299,8 @@
   .sobre .bascule button { padding: 0 2px; min-height: 44px; }
   .sobre .meta-note { padding: 0 24px 6px; }
   .sobre .taches-liste { padding: 0 24px; }
-  .sobre .editeur { font-size: 15px; --gouttiere: 0px; }
+  .sobre .editeur { font-size: 15px; }
+  .sobre .editeur-fond, .sobre .editeur-saisie { padding-left: 38px; }   /* place des numéros */
   .sobre .apercu { font-size: 16px; }
   [data-style="page"] .apercu { font-size: 18px; }
   [data-style="page"] .titre-note input { font-size: 29px; }

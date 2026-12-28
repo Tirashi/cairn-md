@@ -109,6 +109,7 @@ Détail des chantiers ; `CLAUDE.md` n'en garde qu'une ligne dans « En cours ».
 - Décision : ajouter **deux thèmes** et une option pour en changer ; écriture toujours en JetBrains Mono. Retenus : **B « Papier »** et **C « Page nue »** (A, variante légère du Terminal, n'est pas programmée). Le Terminal reste le style par défaut.
 - Fait : `css/sobre.css`, `js/noms.js`, fenêtre « apparence » (`⋯`), version claire de chaque style, icônes dessinées pour Cairn (symboles SVG dans `index.html`), éditeur à 15 px sans numéros de ligne, volet ☰ des dossiers en Page nue, loupe qui s'ouvre en champ, bouton « + » flottant sur téléphone. Polices chargées seulement si le style sert.
 - Retours du 27/12 (captures Android) : menu `⋯` rendu identique dans les trois styles (icônes et mots communs) ; filets entre les zones et entre les notes en Papier et Page nue, comme dans le Terminal ; « Installer Cairn » reste dans le menu hors de l'appli installée, avec la marche à suivre quand le navigateur ne propose rien (déjà installée, refus récent). Entrée « Clair / sombre » retirée du menu : doublon de la fenêtre « Apparence » ; bouton ☾ de la barre du Terminal retiré aussi (il reste sur l'écran de connexion, qui n'a pas de menu).
+- 28/12 : branches `├─ └─` de l'arborescence et numéros de ligne de l'éditeur ajoutés en Papier et Page nue (ils manquaient) ; pliage ▾ à gauche du nom, comme dans le Terminal.
 - ⏳ **Essai réel en cours** (téléphone : style Papier affiché ; reste PC et Page nue).
 
 ## Prochains chantiers possibles

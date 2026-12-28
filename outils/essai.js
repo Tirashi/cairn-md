@@ -576,11 +576,19 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
         verifier((await page.getAttribute('html', 'data-style')) === style && (await noms()) === 'Potager,Été', style + ' : vrais titres dans la liste');
         verifier(!(await page.locator('.t-term:visible').count()), style + ' : décor du terminal retiré');
         verifier(await page.isVisible('.barre-haut .marque img'), style + ' : logo en haut (ordinateur)');
+        if (style === 'page') await page.click('#bouton-dossiers');
+        verifier((await page.locator('#arbre .nav-prefixe:visible').allTextContents()).join('|') === '└─ |   └─ ' && await page.isVisible('#arbre .bouton-replier'), style + ' : arborescence avec ses branches');
+        if (style === 'page') await page.click('#bouton-dossiers');
         await page.click('.ln-nom[title="Potager"]');
         for (const [mode, largeur, hauteur] of [['edit', 1280, 800], ['split', 1280, 800], ['split', 900, 800], ['edit', 390, 844]]) {
           await page.setViewportSize({ width: largeur, height: hauteur });
           await page.evaluate((m) => document.querySelector('.bascule [data-mode="' + m + '"]').click(), mode);
           await page.waitForTimeout(80);
+          verifier(await page.evaluate(() => {
+            const n = getComputedStyle(document.querySelector('.ed-ligne'), '::before');
+            const marge = parseFloat(getComputedStyle(document.getElementById('editeur-fond')).paddingLeft);
+            return n.display !== 'none' && marge + parseFloat(n.left) >= -3 && parseFloat(n.left) + parseFloat(n.width) <= -4;
+          }), style + ' : numéros de ligne dans la marge (' + mode + ', ' + largeur + ' px)');
           verifier(await aligne(), style + ' : curseur et texte alignés (' + mode + ', ' + largeur + ' px)');
           const deborde = await page.evaluate(() => {
             const r = (s) => document.querySelector(s).getBoundingClientRect();
@@ -592,6 +600,7 @@ const visible = (page, id) => page.locator('#' + id).isVisible();
         // Téléphone : la loupe s'ouvre en champ de recherche.
         await page.waitForSelector('#ecran-appli[data-vue="liste"]');
         verifier(await page.isVisible('.barre-haut .marque img'), style + ' : logo en haut (téléphone)');
+        verifier(await page.isVisible('#sous-dossiers .nav-prefixe'), style + ' : branches des dossiers (téléphone)');
         await page.click('.recherche .icone');
         await page.fill('#recherche', 'court');
         verifier((await noms()) === 'Été' && (await page.locator('#recherche').boundingBox()).width > 150, style + ', téléphone : loupe et recherche');

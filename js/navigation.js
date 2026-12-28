@@ -56,7 +56,6 @@ export function afficherNavigation({ notes, filtre, surFiltre, surRenommer }) {
   for (const l of lignesArbre(arbre, replies)) {
     const li = element('li', 'ligne-arbre');
     const actif = filtre.dossier === l.chemin;
-    li.style.setProperty('--niveau', l.chemin.split('/').length - 1);   // retrait des styles sobres
     li.append(element('span', 'nav-prefixe', l.prefixe));
     if (l.aEnfants) {
       const pli = element('button', 'bouton-replier', l.replie ? '▸' : '▾');
